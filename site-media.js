@@ -51,7 +51,8 @@
   }
 
   function hasSoundtrack(video) {
-    return video instanceof HTMLVideoElement && !video.classList.contains("rook-promo__video");
+    return video instanceof HTMLVideoElement &&
+      (video.hasAttribute("data-narrated") || !video.classList.contains("rook-promo__video"));
   }
 
   function promoIsPlaying() {
