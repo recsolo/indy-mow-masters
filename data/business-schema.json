@@ -7,6 +7,14 @@
   "image": "https://www.indymowmasters.com/social-preview.png",
   "logo": "https://www.indymowmasters.com/logo-512.png",
   "sameAs": ["https://g.page/r/Cd_GEPdH7Mj-EAE"],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Indianapolis",
