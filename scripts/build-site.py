@@ -18,6 +18,7 @@ GENERATORS = (
     "apply-pricing.py",
     "apply-testimonials.py",
     "apply-chrome.py",
+    "apply-quote-estimator.py",
     "apply-canonicals.py",
 )
 

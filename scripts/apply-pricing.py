@@ -68,6 +68,10 @@ def render_copy(body, page):
                       lambda m: m[1] + f"Small-Yard Weekly Mowing From {price('Small', 'weekly')}</h3>", body)
         body = re.sub(rf'(Small-Yard Weekly Mowing From ){amount}',
                       lambda m: m[1] + price("Small", "weekly"), body)
+    if page == "leaf-cleanup.html":
+        light_leaves = RATES["estimatorAddOns"]["lightLeaves"]["estimate"]
+        body = re.sub(rf'(Existing mowing customers can ask about a ){amount}(?= light-leaf add-on)',
+                      lambda m: m[1] + usd(light_leaves), body)
     body = body.replace("small-yard flat rate", "small-yard weekly starting rate").replace(
         "at the lowest price on our sheet", "at the lowest standard weekly pay-per-visit price")
     body = re.sub(rf'(save(?:s)? ){amount}(?= per (?:prepaid cut|cut|visit compared))', lambda m: m[1] + usd(DISCOUNT), body, flags=re.I)

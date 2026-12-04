@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-imm-mobile-contact>
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Privacy Policy | Indy Mow Masters</title>
 <meta name="description" content="Privacy policy for Indy Mow Masters. Learn what information we collect from quote requests, how we use it, and how to contact us." />
 <link rel="canonical" href="https://www.indymowmasters.com/privacy-policy" />
@@ -53,6 +53,10 @@
   ]
 }
 </script>
+<!-- lx:mobile-contact -->
+<link rel="stylesheet" href="/mobile-contact.css" />
+<script src="/mobile-contact.js" defer></script>
+<!-- /lx:mobile-contact -->
 </head>
 <body>
 <!-- lx:header -->
@@ -91,12 +95,10 @@
 <section class="cta"><div class="container"><h2>Questions about this policy?</h2><a class="btn btn-gold" href="tel:3175142861">Call (317) 514-2861</a></div></section>
 </main>
 <!-- lx:footer -->
-<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-label="Quick contact options">
-  <a href="tel:3175142861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>Call</a>
-  <a href="sms:3175142861"><svg aria-hidden="true"><use href="/icons.svg#message"/></svg>Text</a>
-  <a href="/account.html">Sign in</a>
-  <a href="/#contact">Free Quote</a>
-</div>
+<nav class="imm-mobile-actions" aria-label="Quick contact options">
+  <a class="imm-mobile-actions__call" href="tel:+13175142861" data-imm-mobile-event="mobile_bar_call_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#phone"/></svg>Call Now</a>
+  <a class="imm-mobile-actions__text" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%21%20I%27d%20like%20a%20lawn%20mowing%20quote.%20Here%27s%20a%20photo%20of%20my%20lawn." data-imm-sms-body="Hi Indy Mow Masters! I&#x27;d like a lawn mowing quote. Here&#x27;s a photo of my lawn." data-imm-mobile-event="mobile_bar_sms_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#message"/></svg>Text a Photo</a>
+</nav>
 <footer class="lx-footer">
   <div class="lx-wrap">
     <div class="lx-footer__grid">

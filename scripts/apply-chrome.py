@@ -3,7 +3,7 @@
 
 Source templates live under scripts/templates. No JavaScript or server-side
 includes are required to display the generated crawlable header and footer.
-Only the two delimited regions are replaced in each marketing/content page.
+Only the two delimited regions and mobile-contact setup are managed.
 Run this script after template changes, or pass --check to detect drift.
 """
 import argparse
@@ -11,6 +11,7 @@ import html
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
@@ -25,35 +26,51 @@ UTILITY_PAGES = {
     "goldknock-coming-soon.html",
 }
 
-# Preserve the landing-page-to-form context the existing mobile CTA carries.
-CTA_ROUTES = {
-    "lawn-mowing-avon.html": ("/?city=Avon#contact", "Free Quote"),
-    "lawn-mowing-brownsburg.html": ("/?city=Brownsburg#contact", "Free Quote"),
-    "lawn-mowing-plainfield.html": ("/?city=Plainfield#contact", "Free Quote"),
-    "lawn-mowing-speedway.html": ("/?city=Speedway#contact", "Free Quote"),
-    "one-time-lawn-mowing-indianapolis.html": ("/?schedule=one-time#contact", "Free Quote"),
-    "overgrown-lawn-mowing-indianapolis.html": ("/?overgrown=1#contact", "Free Quote"),
-    "spring-cleanup.html": ("#contact", "Join Spring List"),
-    "subcontractors-2027.html": ("#contact", "Apply"),
+SMS_RECIPIENT = "+13175142861"
+SMS_DEFAULT = "Hi Indy Mow Masters! I'd like a lawn mowing quote. Here's a photo of my lawn."
+SMS_BODIES = {
+    "gutter-cleaning.html": "Hi Indy Mow Masters! I'd like a one-story gutter cleaning quote. Here's a photo of my gutters.",
+    "spring-cleanup.html": "Hi Indy Mow Masters! I'd like to join the 2027 Spring Cleanup list. Here's a photo of my yard.",
 }
+MOBILE_ASSETS = """<!-- lx:mobile-contact -->
+<link rel="stylesheet" href="/mobile-contact.css" />
+<script src="/mobile-contact.js" defer></script>
+<!-- /lx:mobile-contact -->"""
+
+
+def prepare_mobile_contact(page: str) -> str:
+    # Safari can use its real safe-area insets; this is idempotent and does not
+    # constrain zoom. Only pages with the shared marketing chrome get the bar.
+    html_tag = re.search(r"<html\b[^>]*>", page, re.I)
+    if not html_tag:
+        raise ValueError("missing html element")
+    if " data-imm-mobile-contact" not in html_tag.group():
+        page = page[:html_tag.end() - 1] + " data-imm-mobile-contact" + page[html_tag.end() - 1:]
+
+    viewport = re.compile(
+        r'(<meta\b[^<>]*\bname="viewport"[^<>]*\bcontent=")([^"]+)(")', re.I
+    )
+
+    def with_viewport_fit(match: re.Match) -> str:
+        settings = [
+            item.strip() for item in match[2].split(",")
+            if not item.strip().lower().startswith("viewport-fit=")
+        ]
+        return match[1] + ", ".join(settings + ["viewport-fit=cover"]) + match[3]
+
+    page, count = viewport.subn(with_viewport_fit, page)
+    if count != 1:
+        raise ValueError("expected one viewport meta tag")
+    if "<!-- lx:mobile-contact -->" in page or "<!-- /lx:mobile-contact -->" in page:
+        block = MOBILE_ASSETS.split("\n", 1)[1].rsplit("\n", 1)[0]
+        return stamp(page, "mobile-contact", block)
+    if page.count("</head>") != 1:
+        raise ValueError("expected one head close tag")
+    return page.replace("</head>", MOBILE_ASSETS + "\n</head>", 1)
 
 
 def has_id(page: str, value: str) -> bool:
     return bool(re.search(r'(?:^|[\s<])id\s*=\s*([\'\"])' + re.escape(value) + r'\1', page))
-
-
-def quote_for(name: str, page: str) -> tuple[str, str]:
-    if name in CTA_ROUTES:
-        link, label = CTA_ROUTES[name]
-    elif has_id(page, "contact"):
-        link, label = "#contact", "Free Quote"
-    elif has_id(page, "quoteForm"):
-        link, label = "#quoteForm", "Free Quote"
-    else:
-        link, label = "/#contact", "Free Quote"
-    if link.startswith("#") and not has_id(page, link[1:]):
-        raise ValueError(f"missing CTA destination {link}")
-    return link, label
 
 
 def stamp(page: str, name: str, block: str) -> str:
@@ -106,10 +123,11 @@ def main() -> int:
             page = prepare_confirmation(original) if path.name == "thank-you.html" else original
             if not has_id(page, "main"):
                 raise ValueError('missing skip-link target #main')
-            url, label = quote_for(path.name, page)
+            page = prepare_mobile_contact(page)
+            body = SMS_BODIES.get(path.name, SMS_DEFAULT)
             rendered = stamp(stamp(page, "header", header), "footer", footer.format(
-                QUOTE_URL=html.escape(url, quote=True),
-                QUOTE_LABEL=html.escape(label),
+                SMS_URL=html.escape(f"sms:{SMS_RECIPIENT}?body={quote(body, safe='')}", quote=True),
+                SMS_BODY=html.escape(body, quote=True),
             ))
             if original != rendered:
                 edits.append((path, rendered))

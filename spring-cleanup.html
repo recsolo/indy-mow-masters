@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-imm-mobile-contact>
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Spring Cleanup Indianapolis | 2027 Sign-Up Sheet | Indy Mow Masters</title>
 <meta name="description" content="Sign up now for 2027 spring yard cleanup in Indianapolis. Free to join the list, no obligation. We confirm your date and price in late winter." />
 <link rel="canonical" href="https://www.indymowmasters.com/spring-cleanup" />
@@ -121,6 +121,10 @@
 </script>
   <link rel="stylesheet" href="/site-media.css">
   <script src="/site-media.js" defer></script>
+<!-- lx:mobile-contact -->
+<link rel="stylesheet" href="/mobile-contact.css" />
+<script src="/mobile-contact.js" defer></script>
+<!-- /lx:mobile-contact -->
 </head>
 <body class="lx">
 
@@ -433,12 +437,10 @@
 </main>
 
 <!-- lx:footer -->
-<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-label="Quick contact options">
-  <a href="tel:3175142861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>Call</a>
-  <a href="sms:3175142861"><svg aria-hidden="true"><use href="/icons.svg#message"/></svg>Text</a>
-  <a href="/account.html">Sign in</a>
-  <a href="#contact">Join Spring List</a>
-</div>
+<nav class="imm-mobile-actions" aria-label="Quick contact options">
+  <a class="imm-mobile-actions__call" href="tel:+13175142861" data-imm-mobile-event="mobile_bar_call_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#phone"/></svg>Call Now</a>
+  <a class="imm-mobile-actions__text" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%21%20I%27d%20like%20to%20join%20the%202027%20Spring%20Cleanup%20list.%20Here%27s%20a%20photo%20of%20my%20yard." data-imm-sms-body="Hi Indy Mow Masters! I&#x27;d like to join the 2027 Spring Cleanup list. Here&#x27;s a photo of my yard." data-imm-mobile-event="mobile_bar_sms_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#message"/></svg>Text a Photo</a>
+</nav>
 <footer class="lx-footer">
   <div class="lx-wrap">
     <div class="lx-footer__grid">

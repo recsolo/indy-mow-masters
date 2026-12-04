@@ -288,7 +288,7 @@ foreach ($required in @('/privacy-policy', 'Privacy Policy')) {
   Test-Contains -Html $index -Needle $required -Context 'index.html'
 }
 
-foreach ($required in @('FAQPage', 'Frequently Asked Questions', 'name="lead_source"', 'name="email"', 'name="_gotcha"', 'sms:3175142861', 'mobile-sticky-cta', 'data-service-quote-form')) {
+foreach ($required in @('FAQPage', 'Frequently Asked Questions', 'name="lead_source"', 'name="email"', 'name="_gotcha"', 'sms:3175142861', 'imm-mobile-actions', 'data-service-quote-form')) {
   Test-Contains -Html $index -Needle $required -Context 'index.html'
 }
 
