@@ -33,6 +33,7 @@ SMS_BODIES = {
     "spring-cleanup.html": "Hi Indy Mow Masters! I'd like to join the 2027 Spring Cleanup list. Here's a photo of my yard.",
     "mulch-installation-indianapolis.html": "Hi Indy Mow Masters! I'd like a quote for mulch installation or a bed refresh. Here's a photo of my beds.",
     "leaf-cleanup.html": "Hi Indy Mow Masters! I'd like a leaf cleanup quote. Here's a photo of the area.",
+    "rental-listing-cleanup-indianapolis.html": "Hi Indy Mow Masters! I'd like a rental or listing yard cleanup quote. Here's a property photo and my deadline.",
     "yard-cleanup-indianapolis.html": "Hi Indy Mow Masters! I'd like a yard cleanup quote. Here's a photo of the area.",
     "drainage-cleanup-indianapolis.html": "Hi Indy Mow Masters! I'd like a drainage cleanup quote. Here's a photo of the area.",
     "weed-pulling-indianapolis.html": "Hi Indy Mow Masters! I'd like a hand weeding quote. Here's a photo of the area.",

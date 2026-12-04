@@ -9,7 +9,7 @@
       "referral", "listing", "local", "email", "sms", "offline", "qr"]),
     utm_campaign: new Set(["gbp", "spring-cleanup", "spring-cleanup-2027", "2027-spring-cleanup",
       "spring-2027", "lawn-mowing", "mulch", "mulch-refresh", "mulching", "mulch-installation",
-      "gutter-cleaning", "leaf-cleanup", "drainage-cleanup", "yard-cleanup", "yard-sign", "seasonal"])
+      "gutter-cleaning", "leaf-cleanup", "drainage-cleanup", "yard-cleanup", "rental-listing-cleanup-indianapolis", "yard-sign", "seasonal"])
   };
   const keys = Object.keys(allowed);
   const storageKey = "imm:lead-attribution:v1";
@@ -23,12 +23,13 @@
     "/lawn-mowing-avon", "/lawn-mowing-brownsburg", "/lawn-mowing-indianapolis", "/lawn-mowing-plainfield",
     "/lawn-mowing-speedway", "/leaf-cleanup", "/mulch-installation-indianapolis",
     "/one-time-lawn-mowing-indianapolis", "/overgrown-lawn-mowing-indianapolis", "/privacy-policy",
-    "/reviews", "/spring-cleanup", "/subcontractors-2027", "/thank-you", "/weed-control-tips-indianapolis-in",
+    "/rental-listing-cleanup-indianapolis", "/reviews", "/spring-cleanup", "/subcontractors-2027", "/thank-you", "/weed-control-tips-indianapolis-in",
     "/weed-pulling-indianapolis", "/yard-cleanup-indianapolis"]);
 
   const serviceNames = new Map([
     ["Lawn Mowing", "lawn_mowing"], ["Gutter Cleaning", "gutter_cleaning"],
     ["Leaf Cleanup", "leaf_cleanup"], ["Mulch Installation", "mulch_installation"],
+    ["Rental & Listing Cleanup", "rental_listing_cleanup"],
     ["Yard Cleanup", "yard_cleanup"], ["Weed Pulling", "weed_pulling"],
     ["Drainage Cleanup", "drainage_cleanup"],
     ["Driveway Power Washing — $99 special", "driveway_power_washing"],

@@ -12,7 +12,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
       "has": [
         {
           "type": "host",
@@ -50,7 +50,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
       "destination": "/:path",
       "statusCode": 301
     },
@@ -152,6 +152,10 @@
     {
       "source": "/lawn-mowing-indianapolis",
       "destination": "/lawn-mowing-indianapolis.html"
+    },
+    {
+      "source": "/rental-listing-cleanup-indianapolis",
+      "destination": "/rental-listing-cleanup-indianapolis.html"
     },
     {
       "source": "/yard-cleanup-indianapolis",

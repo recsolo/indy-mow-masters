@@ -14,7 +14,7 @@
         });
   };
 
-  for (const link of document.querySelectorAll(".imm-mobile-actions [data-imm-sms-body]")) {
+  for (const link of document.querySelectorAll("a[data-imm-sms-body]")) {
     link.href = window.immSmsLink(link.dataset.immSmsBody);
   }
 })();

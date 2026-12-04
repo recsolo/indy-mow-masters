@@ -138,5 +138,17 @@ function boot({ search = '', pathname = '/', service = 'Lawn Mowing', ok = true,
   const gpc = boot({ globalPrivacyControl: true });
   gpc.click({ href: 'tel:3175142861', placement: 'header' });
   assert.equal(gpc.dataLayer.length, 0);
+  const rental = boot({
+    pathname: '/rental-listing-cleanup-indianapolis',
+    search: '?utm_source=email&utm_medium=referral&utm_campaign=rental-listing-cleanup-indianapolis',
+    service: 'Rental & Listing Cleanup'
+  });
+  await rental.submit();
+  assert.equal(rental.sent[0][1].body.values.length, 3);
+  assert.equal(rental.dataLayer[0].lead_service, 'rental_listing_cleanup');
+  assert.equal(rental.dataLayer[0].page_location,
+    'https://www.indymowmasters.com/rental-listing-cleanup-indianapolis');
+  assert.deepEqual(rental.navigation, ['/thank-you']);
+
   console.log('Lead events: attribution whitelist and session flow, click separation, Formspree success/fallback, and privacy checks passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
