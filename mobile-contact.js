@@ -1,4 +1,4 @@
-/* Shared deep link used by the marketing bar and the instant estimator. */
+/* Cross-platform SMS deep links for the shared mobile contact bar. */
 (function () {
   "use strict";
 

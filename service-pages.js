@@ -3,11 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      if (form.dataset.submitting === 'true') return;
-      const estimator = form.hasAttribute('data-estimator-form');
-      const error = form.querySelector('[data-estimator-error]');
-      if (error) error.hidden = true;
-      form.dataset.submitting = 'true';
       const button = form.querySelector('button[type="submit"]');
       const originalText = button ? button.textContent : '';
       if (button) {
@@ -24,22 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!response.ok) {
             throw new Error('Submission failed');
           }
-          if (estimator) form.dispatchEvent(new Event('imm:estimate-sent'));
           window.location.assign('/thank-you');
         })
         .catch(() => {
-          delete form.dataset.submitting;
+          // Fall back to a native POST so the lead still reaches Formspree.
           if (button) {
             button.disabled = false;
             button.textContent = originalText;
           }
-          if (estimator) {
-            // Preserve their entry and do not automatically double-submit on a network failure.
-            if (error) error.hidden = false;
-          } else {
-            // Existing quote forms retain their native POST fallback.
-            form.submit();
-          }
+          form.submit();
         });
     });
   });

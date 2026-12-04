@@ -30,11 +30,6 @@ FORM_PAGES = {
     "mulch-installation-indianapolis.html", "drainage-cleanup-indianapolis.html",
     "spring-cleanup.html", "house-of-the-month.html", "subcontractors-2027.html",
 }
-ESTIMATOR_PAGES = {"index.html", MOWING, HUB, "one-time-lawn-mowing-indianapolis.html",
-                   "lawn-mowing-speedway.html"}
-ESTIMATOR_FIELDS = {"name", "phone", "address", "preferred_timing", "yard_note", "_gotcha",
-                    "yard_size", "mowing_schedule", "overgrown_grass", "gutter_bundle_quote",
-                    "light_leaf_cleanup", "estimated_total", "estimate_summary"}
 CSP_POLICY = "content-security-policy"
 
 
@@ -352,8 +347,7 @@ def check_site(root):
                 require(unquote(dest.fragment) in target_page.ids,
                         f"{path}:{n}: missing anchor {value}")
         if path in FORM_PAGES:
-            forms = [(attrs, fields) for attrs, fields in p.forms
-                     if "data-service-quote-form" in attrs and "data-estimator-form" not in attrs]
+            forms = [(attrs, fields) for attrs, fields in p.forms if "data-service-quote-form" in attrs]
             require(bool(forms), f"{path}: missing quote/sign-up form")
             for attrs, fields in forms:
                 require(attrs.get("method", "").upper() == "POST" and
@@ -362,15 +356,6 @@ def check_site(root):
                 contact = "contact_name" if path == "subcontractors-2027.html" else "name"
                 require({contact, "email", "phone", "_gotcha"} <= fields,
                         f"{path}: required quote/sign-up fields missing")
-        estimates = [(attrs, fields) for attrs, fields in p.forms if "data-estimator-form" in attrs]
-        require(len(estimates) == int(path in ESTIMATOR_PAGES), f"{path}: unexpected count of estimator forms")
-        for attrs, fields in estimates:
-            require("data-service-quote-form" in attrs and "instant-quote" in p.ids
-                    and attrs.get("method", "").upper() == "POST"
-                    and attrs.get("action") == next((a["action"] for a, _ in pages["index.html"].forms
-                        if "data-service-quote-form" in a and "data-estimator-form" not in a), None),
-                    f"{path}: estimator does not share the site's quote handler and endpoint")
-            require(ESTIMATOR_FIELDS <= fields, f"{path}: required estimator fields missing")
     # Node does the syntax check separately. Check relative static imports and
     # require() paths here as client imports are not covered by the API tests.
     script_paths = [*root.glob("*.js")]

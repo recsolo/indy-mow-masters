@@ -128,10 +128,6 @@
 <link rel="stylesheet" href="/luxe.css?v=overgrowth-35" />
   <link rel="stylesheet" href="/site-media.css">
   <script src="/site-media.js?v=field-guides-1" defer></script>
-<!-- lx:quote-estimator-assets -->
-<link rel="stylesheet" href="/quote-estimator.css?v=064b431e1c32" />
-<script src="/quote-estimator.js?v=c1e6b50556af" defer></script>
-<!-- /lx:quote-estimator-assets -->
 <!-- lx:mobile-contact -->
 <link rel="stylesheet" href="/mobile-contact.css" />
 <script src="/mobile-contact.js" defer></script>
@@ -179,7 +175,7 @@
         <li class="csp-s12">✅ Same-day &amp; next-day availability</li>
         <li class="csp-s12">✅ Licensed &amp; insured</li>
       </ul>
-      <a href="#instant-quote" class="csp-s13">Get an Instant Estimate →</a>
+      <a href="#quoteForm" class="csp-s13">Get a Free Quote →</a>
     </div>
     <form id="quoteForm" data-service-quote-form action="https://formspree.io/f/xpqbpwny" method="POST" class="csp-s14">
       <h3 class="csp-s15">Get a Free Quote</h3>
@@ -214,85 +210,6 @@
     </form>
   </div>
 </section>
-<!-- lx:quote-estimator -->
-<section id="instant-quote" class="imm-quote" aria-labelledby="imm-quote-title" data-quote-estimator data-pricing="{&quot;yards&quot;:{&quot;Small&quot;:{&quot;weekly&quot;:45,&quot;single&quot;:50,&quot;openEnded&quot;:false},&quot;Medium&quot;:{&quot;weekly&quot;:55,&quot;single&quot;:65,&quot;openEnded&quot;:false},&quot;Large&quot;:{&quot;weekly&quot;:70,&quot;single&quot;:80,&quot;openEnded&quot;:true}},&quot;overgrowth&quot;:35,&quot;lightLeaves&quot;:40}" data-default-frequency="weekly">
-  <div class="imm-quote__card">
-    <header class="imm-quote__header">
-      <p>Simple, upfront mowing prices</p>
-      <h2 id="imm-quote-title">Instant Lawn Quote Estimator</h2>
-      <p>Mowing, trimming, edging and blow-off are included. Pick your options to see your starting price.</p>
-    </header>
-
-    <noscript><p>For a mowing estimate, <a href="#quoteForm">use the free quote form</a> or call <a href="tel:+13175142861">(317) 514-2861</a>.</p></noscript>
-    <div data-estimator-controls hidden>
-      <div class="imm-quote__layout">
-        <div class="imm-quote__steps">
-          <fieldset>
-            <legend>1. Yard size</legend>
-            <p class="imm-quote__note">Count the grass we mow, not your whole lot.</p>
-            <div class="imm-quote__choices imm-quote__choices--sizes">
-              <label><input type="radio" name="imm-size" value="Small" checked><span><strong>Small Yard</strong><small>Under ~3,500 sq ft<br>Compact city lot</small></span></label>
-              <label><input type="radio" name="imm-size" value="Medium"><span><strong>Medium Yard</strong><small>~3,500–7,000 sq ft<br>Subdivision lot</small></span></label>
-              <label><input type="radio" name="imm-size" value="Large"><span><strong>Large Yard</strong><small>Over 7,000 sq ft<br>Oversized lot</small></span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>2. How often?</legend>
-            <div class="imm-quote__choices">
-              <label><input type="radio" name="imm-frequency" value="weekly" checked><span><strong>Weekly</strong><small data-quote-savings hidden></small></span></label>
-              <label><input type="radio" name="imm-frequency" value="single"><span><strong>One-Time Cut</strong></span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>3. Optional add-ons</legend>
-            <div class="imm-quote__addons">
-              <label><input type="checkbox" data-quote-addon="overgrowth"><span><strong>Overgrown grass · +$35</strong><small>One month or more since your last cut. Applies to this visit.</small></span></label>
-              <label><input type="checkbox" data-quote-addon="gutters"><span><strong>1-Story Gutter Cleaning</strong><small>Request a bundle quote. Not included in the instant total.</small></span></label>
-              <label><input type="checkbox" data-quote-addon="lightLeaves"><span><strong>Light leaf cleanup · +$40</strong><small>Existing mowing customers only, light leaf cover on the same visit.</small></span></label>
-            </div>
-          </fieldset>
-        </div>
-        <div class="imm-quote__summary">
-          <div role="status" aria-label="Live price and breakdown" aria-live="polite" aria-atomic="true">
-            <p class="imm-quote__eyebrow">Estimated total for this visit</p>
-            <p class="imm-quote__price" data-quote-total></p>
-            <ul class="imm-quote__lines" data-quote-lines></ul>
-          </div>
-          <p class="imm-quote__note">Instant estimate based on typical Indy lots. No contracts — final price confirmed before we mow.</p>
-          <p class="imm-quote__note">Monthly prepay is available separately and isn’t included in this estimate.</p>
-          <div class="imm-quote__actions">
-            <button class="imm-quote__btn" type="button" data-quote-open aria-expanded="false" aria-controls="imm-estimate-request">Lock In This Estimate</button>
-            <a class="imm-quote__btn imm-quote__btn--outline" data-quote-sms href="sms:+13175142861">Text This Estimate</a>
-          </div>
-        </div>
-      </div>
-
-      <form id="imm-estimate-request" class="imm-quote__form" data-service-quote-form data-estimator-form action="https://formspree.io/f/xpqbpwny" method="POST" hidden>
-        <h3>Send your estimate request</h3>
-        <p class="imm-quote__note">We’ll text or call to confirm pricing and availability. This does not book an appointment.</p>
-        <input type="hidden" name="_subject" value="New instant mowing estimate — Indy Mow Masters">
-        <input type="hidden" name="lead_source" value="Instant Lawn Quote Estimator (/lawn-mowing-indianapolis)">
-        <input type="hidden" name="service" value="Lawn mowing">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-        <input type="hidden" name="yard_size"><input type="hidden" name="mowing_schedule">
-        <input type="hidden" name="overgrown_grass"><input type="hidden" name="gutter_bundle_quote">
-        <input type="hidden" name="light_leaf_cleanup"><input type="hidden" name="estimated_total">
-        <input type="hidden" name="estimate_summary">
-        <div class="imm-quote__fields">
-          <label>Name<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
-          <label>Phone<input type="tel" name="phone" required autocomplete="tel" maxlength="40"></label>
-          <label>Street address<input type="text" name="address" required autocomplete="street-address" maxlength="250"></label>
-          <label>Preferred timing<select name="preferred_timing" required><option value="">Select timing</option><option>This Week</option><option>Next Week</option><option>Flexible</option></select></label>
-          <label class="imm-quote__wide">Yard or photo note (optional)<textarea name="yard_note" rows="2" maxlength="1000" placeholder="Anything we should know about the yard?"></textarea></label>
-        </div>
-        <p class="imm-quote__note">Want to send a photo? Choose “Text This Estimate” above and attach it in your messages app.</p>
-        <button class="imm-quote__btn" type="submit">Send Estimate Request</button>
-        <p class="imm-quote__error" role="alert" data-estimator-error hidden>We couldn’t confirm that your request was sent. Your details are still here. Try again or use “Text This Estimate.”</p>
-      </form>
-    </div>
-  </div>
-</section>
-<!-- /lx:quote-estimator -->
 <section class="rook-promo" aria-label="Lawn mowing video">
   <div class="rook-promo__copy">
     <h2>Rook explains mowing prices</h2>
@@ -528,7 +445,7 @@
 </footer>
 <!-- /lx:footer -->
 
-<script src="/service-pages.js?v=4da18d058686" defer></script>
+<script src="/service-pages.js" defer></script>
 <script src="/luxe.js?v=mowing-price-config" defer></script>
 </body>
 </html>

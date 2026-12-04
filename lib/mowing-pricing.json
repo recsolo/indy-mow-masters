@@ -6,9 +6,5 @@
     "Large": {"weekly": 70, "alternate": 80, "single": 80, "openEnded": true}
   },
   "prepay": {"discountPerCut": 5, "weeklyCuts": 4, "alternateCuts": 2},
-  "overgrowthEstimate": 35,
-  "estimatorAddOns": {
-    "lightLeaves": {"estimate": 40, "eligibility": "Existing mowing customers, light leaf cover on the same visit."},
-    "gutters": {"estimate": null, "pricingStatus": "Bundle quote required. Do not treat null as zero or automatically use the standalone gutter price."}
-  }
+  "overgrowthEstimate": 35
 }
