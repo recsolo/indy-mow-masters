@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate crawlable service testimonials from data/reviews.json.
 
-Only tag a review with a service stated in the source. The original homepage
-quotes are retained; general feedback is not passed off as work for a specific
-service or city. To add a review, append its verified quote to the JSON using
+Only tag a review with a service stated in the source. The homepage points
+to the public Google profile while services retain verified service quotes.
+General feedback is not passed off as work for a specific service or city. To add a review, append its verified quote to the JSON using
 the service tag named in the relevant HTML TODO, then rerun this script.
 """
 import argparse
@@ -60,15 +60,34 @@ def card(review, services):
 
 def render(topic, heading, source):
     reviews, services = source["reviews"], source["services"]
-    home = topic == "homepage"
-    selected = reviews[:4] if home else [r for r in reviews if r["service"] == topic][:1 if topic == "general" else 3]
+    if topic == "homepage":
+        return "\n".join((
+            START,
+            '<section id="reviews" class="lx-sec lx-sec--ivory lx-sec--tight" aria-labelledby="reviews-heading">',
+            '  <div class="lx-wrap">',
+            '    <div class="lx-head">',
+            '      <div class="lx-eyebrow">Customer Feedback</div>',
+            '      <h2 id="reviews-heading">Read Indy Mow Masters Reviews on Google</h2>',
+            '      <p>See the latest customer reviews and our current rating directly on Google Maps.</p>',
+            '    </div>',
+            '    <h3 data-google-feed-heading hidden>Recent 5-star Google reviews</h3>',
+            '    <div class="lx-grid lx-grid--3" data-google-review-feed hidden></div>',
+            '    <div class="lx-actions lx-actions--top">',
+            f'      <a href="{esc(source["googleProfile"])}" class="lx-btn lx-btn--gold">See All Google Reviews</a>',
+            f'      <a href="{esc(source["feedbackPath"])}" class="lx-btn lx-btn--dark">Leave Feedback or Get Support</a>',
+            '    </div>',
+            '  </div>',
+            '</section>',
+            END,
+        ))
+    selected = [r for r in reviews if r["service"] == topic][:1 if topic == "general" else 3]
     # The feedback route links to the established Google Business Profile and
     # provides direct support to all customers, regardless of their rating.
-    if not selected and topic not in {"general", "homepage"}:
+    if not selected and topic != "general":
         heading = f"{services[topic]} feedback"
     link = esc(source["feedbackPath"])
-    todo_tag = "general" if home else topic
-    section_id = "reviews" if home else "service-reviews"
+    todo_tag = topic
+    section_id = "service-reviews"
     lines = [
         START,
         f'<section id="{section_id}" class="lx-sec lx-sec--ivory lx-sec--tight" aria-labelledby="{section_id}-heading">',

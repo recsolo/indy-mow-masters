@@ -31,10 +31,16 @@ SMS_DEFAULT = "Hi Indy Mow Masters! I'd like a lawn mowing quote. Here's a photo
 SMS_BODIES = {
     "gutter-cleaning.html": "Hi Indy Mow Masters! I'd like a one-story gutter cleaning quote. Here's a photo of my gutters.",
     "spring-cleanup.html": "Hi Indy Mow Masters! I'd like to join the 2027 Spring Cleanup list. Here's a photo of my yard.",
+    "mulch-installation-indianapolis.html": "Hi Indy Mow Masters! I'd like a quote for mulch installation or a bed refresh. Here's a photo of my beds.",
+    "leaf-cleanup.html": "Hi Indy Mow Masters! I'd like a leaf cleanup quote. Here's a photo of the area.",
+    "yard-cleanup-indianapolis.html": "Hi Indy Mow Masters! I'd like a yard cleanup quote. Here's a photo of the area.",
+    "drainage-cleanup-indianapolis.html": "Hi Indy Mow Masters! I'd like a drainage cleanup quote. Here's a photo of the area.",
+    "weed-pulling-indianapolis.html": "Hi Indy Mow Masters! I'd like a hand weeding quote. Here's a photo of the area.",
 }
 MOBILE_ASSETS = """<!-- lx:mobile-contact -->
 <link rel="stylesheet" href="/mobile-contact.css" />
-<script src="/mobile-contact.js" defer></script>
+<script src="/lead-events.js" defer></script>
+<script src="/mobile-contact.js?v=lead-events-1" defer></script>
 <!-- /lx:mobile-contact -->"""
 
 

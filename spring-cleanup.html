@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/luxe.css?v=c9d283b" />
+<link rel="stylesheet" href="/luxe.css?v=spring-seo-1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,52 @@
         "addressLocality": "Indianapolis",
         "addressRegion": "IN",
         "addressCountry": "US"
-      }
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Indianapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Avon"
+        },
+        {
+          "@type": "City",
+          "name": "Plainfield"
+        },
+        {
+          "@type": "City",
+          "name": "Brownsburg"
+        },
+        {
+          "@type": "City",
+          "name": "Speedway"
+        },
+        {
+          "@type": "City",
+          "name": "Whitestown"
+        },
+        {
+          "@type": "City",
+          "name": "Zionsville"
+        },
+        {
+          "@type": "City",
+          "name": "Fishers"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Meridian Hills"
+        }
+      ],
+      "sameAs": [
+        "https://g.page/r/Cd_GEPdH7Mj-EAE"
+      ]
     },
     {
       "@type": "Service",
@@ -50,25 +95,67 @@
       "serviceType": "Spring yard cleanup",
       "url": "https://www.indymowmasters.com/spring-cleanup",
       "description": "Spring yard cleanup for Indianapolis homes: winter debris and branch removal, dead plant removal, bed edging, raking, and blowing hard surfaces clean. The 2027 sign-up sheet is open now.",
-      "provider": { "@id": "https://www.indymowmasters.com/#business" },
+      "provider": {
+        "@id": "https://www.indymowmasters.com/#business"
+      },
       "areaServed": [
-        { "@type": "City", "name": "Indianapolis" },
-        { "@type": "City", "name": "Avon" },
-        { "@type": "City", "name": "Plainfield" },
-        { "@type": "City", "name": "Brownsburg" },
-        { "@type": "City", "name": "Speedway" },
-        { "@type": "City", "name": "Whitestown" },
-        { "@type": "City", "name": "Zionsville" },
-        { "@type": "City", "name": "Fishers" },
-        { "@type": "City", "name": "Carmel" },
-        { "@type": "City", "name": "Meridian Hills" }
+        {
+          "@type": "City",
+          "name": "Indianapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Avon"
+        },
+        {
+          "@type": "City",
+          "name": "Plainfield"
+        },
+        {
+          "@type": "City",
+          "name": "Brownsburg"
+        },
+        {
+          "@type": "City",
+          "name": "Speedway"
+        },
+        {
+          "@type": "City",
+          "name": "Whitestown"
+        },
+        {
+          "@type": "City",
+          "name": "Zionsville"
+        },
+        {
+          "@type": "City",
+          "name": "Fishers"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Meridian Hills"
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.indymowmasters.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Spring Cleanup 2027", "item": "https://www.indymowmasters.com/spring-cleanup" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.indymowmasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Spring Cleanup 2027",
+          "item": "https://www.indymowmasters.com/spring-cleanup"
+        }
       ]
     },
     {
@@ -111,7 +198,7 @@
           "name": "Can I add mulch, mowing, or gutter cleaning to my spring cleanup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Tick the extras you are interested in on the sign-up sheet — fresh mulch, weekly or biweekly mowing for the 2027 season, one-story gutter cleaning, or hand weeding — and we will quote them together."
+            "text": "Yes. Tick the extras on the sign-up sheet: fresh mulch, a one-time first mow or recurring mowing, one-story gutter cleaning, or hand weeding. We’ll quote your choices together."
           }
         }
       ]
@@ -123,7 +210,8 @@
   <script src="/site-media.js" defer></script>
 <!-- lx:mobile-contact -->
 <link rel="stylesheet" href="/mobile-contact.css" />
-<script src="/mobile-contact.js" defer></script>
+<script src="/lead-events.js" defer></script>
+<script src="/mobile-contact.js?v=lead-events-1" defer></script>
 <!-- /lx:mobile-contact -->
 </head>
 <body class="lx">
@@ -246,11 +334,12 @@
         </div>
 
         <fieldset class="lx-fieldset">
-          <legend class="lx-legend">Sign me up for (tick all that apply)</legend>
+          <legend class="lx-legend">What would you like quoted? Check all that apply.</legend>
           <div class="lx-checks">
             <label class="lx-check"><input type="checkbox" name="services_wanted" value="Spring cleanup" checked /><span>Spring cleanup</span></label>
-            <label class="lx-check"><input type="checkbox" name="services_wanted" value="Fresh mulch" /><span>Fresh mulch</span></label>
-            <label class="lx-check"><input type="checkbox" name="services_wanted" value="2027 mowing service" /><span>2027 mowing</span></label>
+            <label class="lx-check"><input type="checkbox" name="services_wanted" value="Fresh mulch" /><span>Fresh mulch quote</span></label>
+            <label class="lx-check"><input type="checkbox" name="services_wanted" value="2027 mowing service" /><span>Recurring mowing quote</span></label>
+            <label class="lx-check"><input type="checkbox" name="services_wanted" value="One-time first mow quote" /><span>One-time first mow quote</span></label>
             <label class="lx-check"><input type="checkbox" name="services_wanted" value="Gutter cleaning (1-story)" /><span>Gutter cleaning</span></label>
             <label class="lx-check"><input type="checkbox" name="services_wanted" value="Hand weeding" /><span>Hand weeding</span></label>
           </div>
@@ -337,19 +426,19 @@
     <div class="lx-head">
       <div class="lx-eyebrow">Make It One Visit</div>
       <h2>Popular Spring Add-Ons</h2>
-      <p>Tick any of these on the sign-up sheet and we'll quote them together with your cleanup.</p>
+      <p>Check the add-ons you’d like quoted. A sign-up is a request, not a booking; you’ll see the price and proposed date before deciding.</p>
     </div>
     <div class="lx-grid lx-grid--4">
       <a class="lx-card lx-card--dark lx-reveal" data-tilt href="/mulch-installation-indianapolis">
         <span class="lx-card__icon"><svg aria-hidden="true"><use href="/icons.svg#layers"/></svg></span>
         <h3>Fresh Mulch</h3>
-        <p>The natural next step once beds are cleaned and edged. April–May dates go first.</p>
+        <p>Once beds are ready, compare delivery and spreading with a <strong>bed refresh</strong> that includes scattered weed pulling and existing-edge touch-ups.</p>
         <div class="lx-card__meta"><span>Guide &amp; calculator</span><b>Quote</b></div>
       </a>
       <a class="lx-card lx-card--dark lx-reveal" data-tilt href="/lawn-mowing-indianapolis">
         <span class="lx-card__icon"><svg aria-hidden="true"><use href="/icons.svg#mower"/></svg></span>
         <h3>2027 Mowing</h3>
-        <p>Weekly or biweekly Mow &amp; Go service. Reserve your day on the route before it fills.</p>
+        <p>Ask for a one-time first mow or a weekly or every-other-week mowing quote.</p>
         <div class="lx-card__meta"><span>Weekly mowing</span><b>from $45</b></div>
       </a>
       <a class="lx-card lx-card--dark lx-reveal" data-tilt href="/gutter-cleaning">
@@ -394,7 +483,7 @@
       </details>
       <details>
         <summary><h3>Can I add mulch, mowing, or gutter cleaning?</h3></summary>
-        <p>Yes. Tick the extras on the sign-up sheet — fresh mulch, 2027 mowing, one-story gutter cleaning, or hand weeding — and we'll quote them together.</p>
+        <p>Yes. Tick the extras on the sign-up sheet: fresh mulch, a one-time first mow or recurring mowing, one-story gutter cleaning, or hand weeding. We’ll quote your choices together.</p>
       </details>
       <details>
         <summary><h3>I need something done before spring. Do I use this sheet?</h3></summary>

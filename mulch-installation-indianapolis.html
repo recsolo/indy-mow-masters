@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/luxe.css?v=c9d283b" />
+<link rel="stylesheet" href="/luxe.css?v=spring-seo-1" />
 <link rel="stylesheet" href="/mulch-page.css" />
 <script type="application/ld+json">
 {
@@ -42,7 +42,52 @@
         "addressLocality": "Indianapolis",
         "addressRegion": "IN",
         "addressCountry": "US"
-      }
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Indianapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Avon"
+        },
+        {
+          "@type": "City",
+          "name": "Plainfield"
+        },
+        {
+          "@type": "City",
+          "name": "Brownsburg"
+        },
+        {
+          "@type": "City",
+          "name": "Speedway"
+        },
+        {
+          "@type": "City",
+          "name": "Whitestown"
+        },
+        {
+          "@type": "City",
+          "name": "Zionsville"
+        },
+        {
+          "@type": "City",
+          "name": "Fishers"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Meridian Hills"
+        }
+      ],
+      "sameAs": [
+        "https://g.page/r/Cd_GEPdH7Mj-EAE"
+      ]
     },
     {
       "@type": "Service",
@@ -51,25 +96,67 @@
       "serviceType": "Mulch installation",
       "url": "https://www.indymowmasters.com/mulch-installation-indianapolis",
       "description": "Mulch delivery and installation for Indianapolis flower beds and landscape borders. Choose delivery and spreading for ready beds or add light weeding and existing-edge touch-ups with a bed refresh.",
-      "provider": { "@id": "https://www.indymowmasters.com/#business" },
+      "provider": {
+        "@id": "https://www.indymowmasters.com/#business"
+      },
       "areaServed": [
-        { "@type": "City", "name": "Indianapolis" },
-        { "@type": "City", "name": "Avon" },
-        { "@type": "City", "name": "Plainfield" },
-        { "@type": "City", "name": "Brownsburg" },
-        { "@type": "City", "name": "Speedway" },
-        { "@type": "City", "name": "Whitestown" },
-        { "@type": "City", "name": "Zionsville" },
-        { "@type": "City", "name": "Fishers" },
-        { "@type": "City", "name": "Carmel" },
-        { "@type": "City", "name": "Meridian Hills" }
+        {
+          "@type": "City",
+          "name": "Indianapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Avon"
+        },
+        {
+          "@type": "City",
+          "name": "Plainfield"
+        },
+        {
+          "@type": "City",
+          "name": "Brownsburg"
+        },
+        {
+          "@type": "City",
+          "name": "Speedway"
+        },
+        {
+          "@type": "City",
+          "name": "Whitestown"
+        },
+        {
+          "@type": "City",
+          "name": "Zionsville"
+        },
+        {
+          "@type": "City",
+          "name": "Fishers"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Meridian Hills"
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.indymowmasters.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Mulch Installation Indianapolis", "item": "https://www.indymowmasters.com/mulch-installation-indianapolis" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.indymowmasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mulch Installation Indianapolis",
+          "item": "https://www.indymowmasters.com/mulch-installation-indianapolis"
+        }
       ]
     },
     {
@@ -140,7 +227,8 @@
   <script src="/site-media.js?v=field-guides-1" defer></script>
 <!-- lx:mobile-contact -->
 <link rel="stylesheet" href="/mobile-contact.css" />
-<script src="/mobile-contact.js" defer></script>
+<script src="/lead-events.js" defer></script>
+<script src="/mobile-contact.js?v=lead-events-1" defer></script>
 <!-- /lx:mobile-contact -->
 </head>
 <body class="lx">
@@ -193,7 +281,10 @@
           <li><svg aria-hidden="true"><use href="/icons.svg#check"/></svg> Price confirmed before work</li>
         </ul>
       </div>
-      <img class="mulch-hero-photo" src="/garden-border.webp" alt="A mulched garden border beside a green lawn" width="1280" height="853" fetchpriority="high" />
+      <picture>
+        <source media="(max-width: 760px)" srcset="/garden-border-480.webp 480w, /garden-border-768.webp 768w" sizes="92vw" />
+        <img class="mulch-hero-photo" src="/garden-border.webp" srcset="/garden-border-480.webp 480w, /garden-border-768.webp 768w, /garden-border.webp 1280w" sizes="(max-width: 760px) 92vw, (max-width: 1150px) 45vw, 560px" alt="A mulched garden border beside a green lawn" width="1280" height="853" fetchpriority="high" />
+      </picture>
     </div>
   </div>
 </section>
@@ -213,34 +304,34 @@
   <div class="lx-wrap">
     <div class="lx-head lx-head--center">
       <h2 id="mulch-packages">Mulch packages and pricing</h2>
-      <p>Both options include mulch, delivery, spreading, and cleanup of mulch from driveways and walkways.</p>
+      <p>Both packages include mulch, delivery, spreading, and cleanup of stray mulch from driveways and walkways. Choose based on how much work your beds need before we spread.</p>
     </div>
     <div class="lx-grid lx-grid--2 mulch-packages">
       <article class="lx-card lx-card--dark mulch-package">
         <h3>Mulch + Bed Refresh</h3>
         <p class="mulch-rate"><strong>$120</strong> <span>starting price per cubic yard</span></p>
-        <p>For existing beds that need a little cleanup before fresh mulch goes down.</p>
+        <p>Choose this when the beds are already defined but have scattered weeds or existing edges that need touching up before fresh mulch goes down.</p>
         <ul class="lx-ticks">
           <li>Hand-pull scattered weeds</li>
           <li>Touch up existing bed edges</li>
           <li>Deliver and spread fresh mulch</li>
         </ul>
-        <a href="#contact" class="lx-btn lx-btn--gold" data-mulch-package="Mulch + Bed Refresh">Get a bed refresh quote</a>
+        <a href="#contact" class="lx-btn lx-btn--gold" data-mulch-package="Mulch + Bed Refresh">Request a bed refresh quote</a>
       </article>
       <article class="lx-card mulch-package">
         <h3>Mulch Delivery + Spreading</h3>
         <p class="mulch-rate"><strong>$100</strong> <span>starting price per cubic yard</span></p>
-        <p>For beds that are already weeded, edged, and ready for fresh mulch.</p>
+        <p>Choose this when you’ve already weeded the beds and the existing edges are ready. We spread inside those edges; weeding and edging aren’t included with this package.</p>
         <ul class="lx-ticks">
           <li>Deliver and spread fresh mulch</li>
           <li>Use your existing bed edges</li>
         </ul>
-        <a href="#contact" class="lx-btn lx-btn--dark" data-mulch-package="Mulch Delivery + Spreading">Get a spreading quote</a>
+        <a href="#contact" class="lx-btn lx-btn--dark" data-mulch-package="Mulch Delivery + Spreading">Request a delivery &amp; spreading quote</a>
       </article>
     </div>
     <div class="mulch-prep">
-      <h3>Need more bed prep?</h3>
-      <p>Tell us if your beds are overgrown, need new edges, or need old mulch or debris removed. We quote that work separately. Your final price depends on bed size, mulch type, access, and prep.</p>
+      <h3>Overgrown beds, new edges, or old mulch removal?</h3>
+      <p>Heavy weeding, cutting new edges, and removing old mulch or debris are separate quote items. Send a wide photo of the bed and a close-up of the edge. We’ll confirm what prep is needed and quote it before work starts.</p>
     </div>
   </div>
 </section>
@@ -252,7 +343,7 @@
       <div>
         <div class="lx-eyebrow">Free Estimate</div>
         <h2>Get a Free Mulch Installation Quote</h2>
-        <p class="lx-hero__lede">Send your address and tell us what your beds need. A wide photo and a close-up of the edges help us see how much prep is involved.</p>
+        <p class="lx-hero__lede">Pick a package below, or select “Not sure” if you want help choosing. Include your address, approximate bed dimensions if you know them, and anything that could affect access.</p>
         <div class="lx-contact">
           <div class="lx-contact__item">
             <span><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg></span>
@@ -331,7 +422,6 @@
             <select id="timing" name="preferred_timing">
               <option value="Spring 2027">Spring 2027</option>
               <option value="As soon as possible">As soon as possible</option>
-              <option value="This fall">This fall</option>
               <option value="Just getting a price">Just getting a price</option>
             </select>
           </div>
@@ -720,7 +810,7 @@
 <!-- lx:footer -->
 <nav class="imm-mobile-actions" aria-label="Quick contact options">
   <a class="imm-mobile-actions__call" href="tel:+13175142861" data-imm-mobile-event="mobile_bar_call_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#phone"/></svg>Call Now</a>
-  <a class="imm-mobile-actions__text" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%21%20I%27d%20like%20a%20lawn%20mowing%20quote.%20Here%27s%20a%20photo%20of%20my%20lawn." data-imm-sms-body="Hi Indy Mow Masters! I&#x27;d like a lawn mowing quote. Here&#x27;s a photo of my lawn." data-imm-mobile-event="mobile_bar_sms_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#message"/></svg>Text a Photo</a>
+  <a class="imm-mobile-actions__text" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%21%20I%27d%20like%20a%20quote%20for%20mulch%20installation%20or%20a%20bed%20refresh.%20Here%27s%20a%20photo%20of%20my%20beds." data-imm-sms-body="Hi Indy Mow Masters! I&#x27;d like a quote for mulch installation or a bed refresh. Here&#x27;s a photo of my beds." data-imm-mobile-event="mobile_bar_sms_clicked"><svg aria-hidden="true" focusable="false"><use href="/icons.svg#message"/></svg>Text a Photo</a>
 </nav>
 <footer class="lx-footer">
   <div class="lx-wrap">

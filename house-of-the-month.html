@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/csp-seasonal.css" />
 <link rel="stylesheet" href="/csp-house-of-the-month.css" />
-<link rel="stylesheet" href="/luxe.css?v=c9d283b" />
+<link rel="stylesheet" href="/luxe.css?v=spring-seo-1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,7 +42,52 @@
         "addressLocality": "Indianapolis",
         "addressRegion": "IN",
         "addressCountry": "US"
-      }
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Indianapolis"
+        },
+        {
+          "@type": "City",
+          "name": "Avon"
+        },
+        {
+          "@type": "City",
+          "name": "Plainfield"
+        },
+        {
+          "@type": "City",
+          "name": "Brownsburg"
+        },
+        {
+          "@type": "City",
+          "name": "Speedway"
+        },
+        {
+          "@type": "City",
+          "name": "Whitestown"
+        },
+        {
+          "@type": "City",
+          "name": "Zionsville"
+        },
+        {
+          "@type": "City",
+          "name": "Fishers"
+        },
+        {
+          "@type": "City",
+          "name": "Carmel"
+        },
+        {
+          "@type": "City",
+          "name": "Meridian Hills"
+        }
+      ],
+      "sameAs": [
+        "https://g.page/r/Cd_GEPdH7Mj-EAE"
+      ]
     },
     {
       "@type": "WebPage",
@@ -125,7 +170,8 @@
   <script src="/site-media.js" defer></script>
 <!-- lx:mobile-contact -->
 <link rel="stylesheet" href="/mobile-contact.css" />
-<script src="/mobile-contact.js" defer></script>
+<script src="/lead-events.js" defer></script>
+<script src="/mobile-contact.js?v=lead-events-1" defer></script>
 <!-- /lx:mobile-contact -->
 </head>
 <body>
@@ -165,7 +211,7 @@
       <div>
         <div class="hero-badge">🏆 A Monthly Feature</div>
         <h1>House of the Month</h1>
-        <p class="hero-price">One Standout Indianapolis Yard, Every Month</p>
+        <p class="hero-price">Nominate a Standout Indianapolis-Area Yard</p>
         <p class="hero-sub">Nominate an Indianapolis-area yard for a before-and-after feature. We’ll share the work and what went into it with the homeowner’s permission.</p>
         <div class="hero-cta-group">
           <a href="#nominate" class="btn btn-gold">Nominate a Yard</a>
@@ -197,7 +243,7 @@
 <section class="rook-promo" aria-label="House of the Month video">
   <div class="rook-promo__copy">
     <h2>House of the Month with Rook</h2>
-    <p>Look for the details along the curb. Explore the featured property below.</p>
+    <p>See what goes into a standout yard, then nominate one you’d like us to feature.</p>
   </div>
   <video class="rook-promo__video" controls playsinline preload="none" width="800" height="450" poster="/rook/house-of-the-month.webp" aria-label="House of the Month video">
     <source src="/rook/house-of-the-month.mp4" type="video/mp4">
@@ -205,39 +251,6 @@
 </section>
 
 
-<!-- ─── FEATURED MONTH ─── -->
-<!--
-  ═══════════════════════════════════════════════════════════════════════
-  HOW TO PUBLISH A NEW HOUSE OF THE MONTH
-  ═══════════════════════════════════════════════════════════════════════
-  1. Upload the walkthrough clip to YouTube (unlisted or public is fine).
-     Copy the ID out of the URL — in youtu.be/AbC123xyZ the ID is AbC123xyZ.
-  2. Add the before/after photos to the repo root, e.g.
-     hotm-2026-10-before.jpg and hotm-2026-10-after.jpg (aim for under
-     300KB each, roughly 1200x900).
-  3. In the block below, replace the .media-placeholder for the video with:
-
-       <div class="vid-wrap">
-         <iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
-                 title="House of the Month — October 2026 walkthrough"
-                 loading="lazy" allowfullscreen
-                 allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>
-       </div>
-
-     ...and replace each photo .media-placeholder with:
-
-       <div class="ba-item">
-         <span class="ba-label is-before">Before</span>
-         <img src="/hotm-2026-10-before.jpg" alt="Front yard before the cleanup" width="1200" height="900" loading="lazy" />
-       </div>
-
-  4. Fill in the month, neighborhood, story, what-we-did list, and the
-     homeowner quote. ONLY use a real quote with the homeowner's
-     permission, and never publish a street address or house number.
-  5. When next month rolls around, move this entry into the Past Winners
-     grid below as a .hotm-card and start a fresh one here.
-  ═══════════════════════════════════════════════════════════════════════
--->
 <section id="featured" class="band-white">
   <div class="container">
     <div class="sec-head">
@@ -281,36 +294,13 @@
   </div>
 </section>
 
-<!-- ─── PAST WINNERS ─── -->
-<!--
-  TEMPLATE — copy this card into .archive-grid for each past month,
-  newest first, and delete the .archive-empty block once you add the first:
-
-    <article class="hotm-card">
-      <div class="hotm-card-media">
-        <span class="hotm-card-badge">Sep 2026</span>
-        <img src="/hotm-2026-09-after.jpg" alt="Featured yard in Avon after cleanup" width="1200" height="900" loading="lazy" />
-      </div>
-      <div class="hotm-card-body">
-        <h3>September 2026</h3>
-        <div class="hotm-card-where">Avon</div>
-        <p>One-line description of what the job involved and what changed.</p>
-      </div>
-    </article>
--->
 <section id="past-winners" class="band">
   <div class="container">
     <div class="sec-head">
       <div class="section-label">The Archive</div>
-      <h2>Past Winners</h2>
-      <p>Every yard we've featured, newest first. This builds into a real portfolio of local work over time — all of it ours, all of it in the Indianapolis area.</p>
-    </div>
-    <div class="archive-grid">
-      <div class="archive-empty">
-        <span class="mp-icon" aria-hidden="true">🌱</span>
-        <h3>The Archive Starts in October</h3>
-        <p>October 2026 is the first House of the Month, so there's nothing here yet. Once it runs, every past feature stays on this page permanently — video, before-and-afters, and all. Check back, or get your yard in the running below.</p>
-      </div>
+      <h2>Past Features</h2>
+      <p>No yard features have been published yet. This is where you’ll find approved before-and-after stories once they’re available.</p>
+      <p><a href="#nominate" class="btn btn-gold">Nominate a Yard</a></p>
     </div>
   </div>
 </section>

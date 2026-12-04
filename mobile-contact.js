@@ -14,25 +14,7 @@
         });
   };
 
-  function track(name) {
-    // GA4 and GTM are optional. Never pass a message body, phone, or customer data.
-    try {
-      if (typeof window.gtag === "function") {
-        window.gtag("event", name);
-      } else if (window.dataLayer && typeof window.dataLayer.push === "function") {
-        window.dataLayer.push({ event: name });
-      }
-    } catch (_) {
-      // Analytics should never stop a phone call or prevent the SMS composer.
-    }
-  }
-
-  for (const link of document.querySelectorAll(".imm-mobile-actions [data-imm-mobile-event]")) {
-    if (link.hasAttribute("data-imm-sms-body")) {
-      link.href = window.immSmsLink(link.dataset.immSmsBody);
-    }
-    link.addEventListener("click", function () {
-      track(link.dataset.immMobileEvent);
-    });
+  for (const link of document.querySelectorAll(".imm-mobile-actions [data-imm-sms-body]")) {
+    link.href = window.immSmsLink(link.dataset.immSmsBody);
   }
 })();

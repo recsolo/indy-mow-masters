@@ -1,0 +1,28 @@
+{
+  "@type": "LocalBusiness",
+  "@id": "https://www.indymowmasters.com/#business",
+  "name": "Indy Mow Masters",
+  "url": "https://www.indymowmasters.com/",
+  "telephone": "+13175142861",
+  "image": "https://www.indymowmasters.com/social-preview.png",
+  "logo": "https://www.indymowmasters.com/logo-512.png",
+  "sameAs": ["https://g.page/r/Cd_GEPdH7Mj-EAE"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Indianapolis",
+    "addressRegion": "IN",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Indianapolis"},
+    {"@type": "City", "name": "Avon"},
+    {"@type": "City", "name": "Plainfield"},
+    {"@type": "City", "name": "Brownsburg"},
+    {"@type": "City", "name": "Speedway"},
+    {"@type": "City", "name": "Whitestown"},
+    {"@type": "City", "name": "Zionsville"},
+    {"@type": "City", "name": "Fishers"},
+    {"@type": "City", "name": "Carmel"},
+    {"@type": "City", "name": "Meridian Hills"}
+  ]
+}

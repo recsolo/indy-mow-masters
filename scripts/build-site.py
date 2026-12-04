@@ -19,6 +19,7 @@ GENERATORS = (
     "apply-testimonials.py",
     "apply-chrome.py",
     "apply-canonicals.py",
+    "apply-business-schema.py",
 )
 
 
@@ -52,6 +53,9 @@ def main() -> int:
             run(node, "--check", path.relative_to(ROOT).as_posix())
         run(node, "scripts/test-accounts.cjs")
         run(node, "scripts/test-mowing-pricing.cjs")
+        run(node, "scripts/test-google-review-feed.cjs")
+        run(node, "scripts/test-lead-events.cjs")
+        run(sys.executable, "scripts/test-business-schema.py")
     except subprocess.CalledProcessError as exc:
         return exc.returncode or 1
     return 0
