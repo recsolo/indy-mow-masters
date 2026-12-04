@@ -84,5 +84,48 @@ async function invoke(fn, body, cookie = 'imm_access=valid', origin='https://www
     assert.equal((await invoke(cards,{})).code,503);
     assert.equal(calls.length,0);
   }
-  console.log('Account tests passed: production flags, official host, origin checks, ownership, owner permissions, card consent, cross-client card removal, session refresh, malformed bodies, email redirects, and Preview isolation.');
+  process.env.VERCEL_ENV = 'production';
+  process.env.RESEND_API_KEY = 'test-only';
+  process.env.BOOKING_EMAIL_FROM = 'Indy Mow Masters <bookings@mail.example.invalid>';
+  process.env.BOOKING_NOTIFICATION_EMAIL = 'owner@example.invalid';
+  const booking = {id:'22222222-2222-4222-8222-222222222222',service:'Lawn mowing',preferred_date:'2030-04-01'};
+  const form = {action:'requestBooking',id:booking.id,service:booking.service,preferredDate:booking.preferred_date,
+    notes:'Private property notes',email:'different@example.invalid'};
+  let resultRows = [booking];
+  let mailStatus = 200;
+  let confirmed = true;
+  const requests = [];
+  global.fetch = async (url, options = {}) => {
+    requests.push({url, options});
+    if (url.endsWith('/auth/v1/user')) return {ok:true,json:async () => ({...user,email_confirmed_at:confirmed?'2026-11-24T00:00:00Z':null})};
+    if (url.endsWith('/portal_is_owner')) return {ok:true,json:async () => false};
+    if (url.includes('/rest/v1/bookings?')) {
+      assert.match(options.headers.Prefer, /resolution=ignore-duplicates,return=representation/);
+      assert.equal(JSON.parse(options.body).user_id,user.id);
+      return {ok:true,json:async () => resultRows};
+    }
+    assert.equal(url,'https://api.resend.com/emails');
+    return {ok:mailStatus===200,status:mailStatus};
+  };
+  const deliveries = () => requests.filter(request => request.url === 'https://api.resend.com/emails');
+  assert.equal((await invoke(handler,form)).data.saved,true);
+  assert.equal(deliveries().length,2);
+  assert.deepEqual(deliveries().map(request=>JSON.parse(request.options.body).to),[[user.email],['owner@example.invalid']]);
+  assert.deepEqual(deliveries().map(request=>request.options.headers['Idempotency-Key']),
+    ['booking/'+booking.id+'/customer-receipt','booking/'+booking.id+'/owner-alert']);
+  assert.ok(deliveries().every(request=>!request.options.body.includes(form.notes)));
+  resultRows = [];
+  assert.equal((await invoke(handler,form)).data.saved,true);
+  assert.equal(deliveries().length,2,'A duplicate request must not send email again');
+  resultRows = [booking];
+  mailStatus = 503;
+  assert.equal((await invoke(handler,form)).data.saved,true,'Email failure must not undo a booking');
+  confirmed = false;
+  mailStatus = 200;
+  assert.equal((await invoke(handler,form)).data.saved,true);
+  assert.equal(deliveries().length,5,'Only the owner receives mail when the client email is unconfirmed');
+  delete process.env.RESEND_API_KEY;
+  assert.equal((await invoke(handler,form)).data.saved,true);
+  assert.equal(deliveries().length,5,'Bookings still work before Resend is configured');
+  console.log('Account tests passed: booking notifications, production flags, official host, origin checks, ownership, owner permissions, card consent, cross-client card removal, session refresh, malformed bodies, email redirects, and Preview isolation.');
 })().catch(error => {console.error(error);process.exitCode=1;});

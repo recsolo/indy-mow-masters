@@ -1,4 +1,5 @@
 const {account, supabase, setSession, clearSession, sameOrigin, parseBody} = require('../lib/accounts');
+const {sendBookingEmails} = require('../lib/booking-emails');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -67,9 +68,13 @@ module.exports = async function handler(req, res) {
     if (action === 'requestBooking') {
       const id = typeof body.id === 'string' && /^[a-f0-9-]{36}$/i.test(body.id) ? body.id : null;
       if (!id || typeof body.service !== 'string' || typeof body.preferredDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.preferredDate) || typeof body.notes !== 'string' || body.notes.length > 2000) return res.status(400).json({error:'Please check your booking request'});
-      await supabase('/rest/v1/bookings?on_conflict=id', {token,method:'POST',
+      const saved = await supabase('/rest/v1/bookings?on_conflict=id&select=id,service,preferred_date', {
+        token, method:'POST',
         body:{id,user_id:user.id,service:body.service,preferred_date:body.preferredDate,notes:body.notes.trim()},
-        prefer:'resolution=ignore-duplicates'});
+        prefer:'resolution=ignore-duplicates,return=representation'
+      });
+      // PostgREST returns no row when the same request ID was already saved.
+      if (saved?.[0]) await sendBookingEmails(saved[0], user);
       return res.json({saved:true});
     }
     if (action === 'updateBooking' && owner) {
