@@ -128,12 +128,18 @@
         ' for overgrown grass). Final price may be higher after we review your lawn.'
       : 'First cut normally starts at $' + first + '.';
     const travelNote = !city?.value ? ' Add $10 per visit for eligible out-of-area addresses.' : '';
+    // All mowing prices and prepay terms are rendered from lib/mowing-pricing.json.
     const schedules = {
       'Weekly pay per visit': {rate: Number(rates.weekly) + travel, cuts: 1},
-      'Every other week pay per visit': {rate: Number(rates.alternate) + travel, cuts: 1},
-      'Weekly prepay': {rate: Number(rates.weekly) + travel - 5, cuts: 4},
-      'Every other week prepay': {rate: Number(rates.alternate) + travel - 5, cuts: 2}
+      'Every other week pay per visit': {rate: Number(rates.alternate) + travel, cuts: 1}
     };
+    const discount = Number(rates.prepayDiscount);
+    const weeklyCuts = Number(rates.weeklyCuts);
+    const alternateCuts = Number(rates.alternateCuts);
+    if ([discount, weeklyCuts, alternateCuts].every(Number.isFinite)) {
+      schedules['Weekly prepay'] = {rate: Number(rates.weekly) + travel - discount, cuts: weeklyCuts};
+      schedules['Every other week prepay'] = {rate: Number(rates.alternate) + travel - discount, cuts: alternateCuts};
+    }
     const next = schedules[schedule.value];
     const ongoing = !next ? '' : next.cuts === 1
       ? ' Recurring service starts at $' + next.rate + ' per visit.'

@@ -32,38 +32,104 @@
       "@type": "LocalBusiness",
       "@id": "https://www.indymowmasters.com/#business",
       "name": "Indy Mow Masters",
-      "url": "https://www.indymowmasters.com",
+      "url": "https://www.indymowmasters.com/",
       "telephone": "+13175142861",
       "image": "https://www.indymowmasters.com/social-preview.png",
       "logo": "https://www.indymowmasters.com/logo-512.png",
-      "priceRange": "$45-$80",
-      "address": { "@type": "PostalAddress", "addressLocality": "Indianapolis", "addressRegion": "IN", "addressCountry": "US" },
-      "areaServed": { "@type": "City", "name": "Speedway" }
+      "priceRange": "$45–$80+ per standard cut",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Indianapolis",
+        "addressRegion": "IN",
+        "addressCountry": "US"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Speedway"
+      }
     },
     {
       "@type": "Service",
       "@id": "https://www.indymowmasters.com/lawn-mowing-speedway#service",
       "name": "Lawn mowing in Speedway, IN",
       "serviceType": "Residential lawn mowing",
-      "provider": { "@id": "https://www.indymowmasters.com/#business" },
-      "areaServed": { "@type": "City", "name": "Speedway" },
-      "offers": { "@type": "AggregateOffer", "lowPrice": "45", "highPrice": "80", "priceCurrency": "USD" }
+      "provider": {
+        "@id": "https://www.indymowmasters.com/#business"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Speedway"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 45,
+          "priceCurrency": "USD"
+        },
+        "description": "Starting price per standard cut; final quote depends on the lawn."
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.indymowmasters.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Lawn Mowing Speedway", "item": "https://www.indymowmasters.com/lawn-mowing-speedway" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.indymowmasters.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lawn Mowing Speedway",
+          "item": "https://www.indymowmasters.com/lawn-mowing-speedway"
+        }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How much does lawn mowing cost in Speedway, IN?", "acceptedAnswer": { "@type": "Answer", "text": "Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80 for large. Weekly pay-per-visit mowing starts at $45, $55, and $70. Every-other-week mowing starts at $50, $65, and $80 per visit. Prepay saves $5 per cut. Overgrown lawns are quoted based on the extra work." } },
-        { "@type": "Question", "name": "Can you mow a fenced backyard with a narrow gate?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Speedway's older fenced yards with narrow gates are routine for us — we bring equipment that fits through standard walk gates, so the backyard gets the same clean cut as the front." } },
-        { "@type": "Question", "name": "Do you still mow during May and race events?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We plan around Motor Speedway event traffic so lawns stay on schedule through May — especially helpful if you rent your home or parking during race weekends and want it looking sharp." } },
-        { "@type": "Question", "name": "What if my Speedway lawn is overgrown?", "acceptedAnswer": { "@type": "Answer", "text": "Overgrown lawns are quoted based on the extra work. We confirm your price before mowing." } },
-        { "@type": "Question", "name": "Is a cheaper option available?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — the Economy Plan: front and back mow plus blow-off with no trimming. Ask for a Money Saver quote." } }
+        {
+          "@type": "Question",
+          "name": "How much does lawn mowing cost in Speedway, IN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80+ for large. Weekly pay-per-visit mowing starts at $45, $55, and $70+. Every-other-week mowing starts at $50, $65, and $80+ per visit. Prepay saves $5 per cut on scheduled packages. Overgrown grass adds $35 to the online estimate; the final quote depends on the extra work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you mow a fenced backyard with a narrow gate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Speedway's older fenced yards with narrow gates are routine for us — we bring equipment that fits through standard walk gates, so the backyard gets the same clean cut as the front."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you still mow during May and race events?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We plan around Motor Speedway event traffic so lawns stay on schedule through May — especially helpful if you rent your home or parking during race weekends and want it looking sharp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my Speedway lawn is overgrown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Overgrown grass adds $35 to the online estimate; the final quote depends on the extra work. We confirm your price before mowing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a cheaper option available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — the Economy Plan: front and back mow plus blow-off with no trimming. Ask for a Money Saver quote."
+          }
+        }
       ]
     }
   ]
@@ -75,7 +141,7 @@
 <body>
 <!-- lx:header -->
 <a class="lx-skip" href="#main">Skip to content</a>
-<div class="lx-topbar promo-banner"><strong>Gutter cleaning from $99</strong> &mdash; one-story homes, cleared and flush-tested. Booking now before the freeze. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
+<div class="lx-topbar promo-banner"><strong>One-story gutter cleaning</strong> &mdash; clear debris and get downspouts flowing again. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
 <header class="lx-header">
   <div class="lx-wrap lx-header__in">
     <a class="lx-logo" href="/" aria-label="Indy Mow Masters home">
@@ -114,16 +180,36 @@
 </section>
 
 
-<section class="band"><div class="container"><div class="section-head"><h2>Small-Lot Specialists</h2><p>Speedway isn't like the sprawling suburbs — it's a compact, historic town of bungalows and post-war homes on tidy lots, most of them fenced. That's a different mowing job, and it's one we're set up for.</p></div><div class="grid-3"><div class="card"><h3>$45 Covers Most of Speedway</h3><p>Because Speedway lots are compact, the majority of homes here land on our small-yard flat rate. You get the full service — mow, trim, blow — at the lowest price on our sheet.</p></div><div class="card"><h3>Narrow Gates, No Problem</h3><p>Fenced backyards with standard walk gates are the norm on Speedway's older streets. We bring equipment sized to fit through, so the backyard never gets skipped or half-done.</p></div><div class="card"><h3>Tight Trim Work</h3><p>Small lots show sloppy edges fast. Foundations, fence lines, sidewalk strips, and alley edges get trimmed on every visit — that's what makes a compact yard look genuinely kept.</p></div></div></div></section>
+<section class="band"><div class="container"><div class="section-head"><h2>Small-Lot Specialists</h2><p>Speedway isn't like the sprawling suburbs — it's a compact, historic town of bungalows and post-war homes on tidy lots, most of them fenced. That's a different mowing job, and it's one we're set up for.</p></div><div class="grid-3"><div class="card"><h3>Small-Yard Weekly Mowing From $45</h3><p>Because Speedway lots are compact, the majority of homes here land on our small-yard weekly starting rate. You get the full service — mow, trim, blow — at the lowest standard weekly pay-per-visit price.</p></div><div class="card"><h3>Narrow Gates, No Problem</h3><p>Fenced backyards with standard walk gates are the norm on Speedway's older streets. We bring equipment sized to fit through, so the backyard never gets skipped or half-done.</p></div><div class="card"><h3>Tight Trim Work</h3><p>Small lots show sloppy edges fast. Foundations, fence lines, sidewalk strips, and alley edges get trimmed on every visit — that's what makes a compact yard look genuinely kept.</p></div></div></div></section>
 
-<section><div class="container"><div class="section-head"><h2>Speedway Lawn Mowing Pricing</h2><p>Standard rates apply here with no travel surcharge.</p></div><p>One-time cuts start at $50 for a small lawn, $65 for medium, and $80 for large. Every standard visit includes mowing, trimming, edging, and blower cleanup. Weekly visits start at $45 for a small lawn. Overgrown lawns are quoted based on the extra work. We confirm your price before mowing.</p><p><a href="/lawn-mowing-indianapolis#pricing">Compare weekly, every-other-week, and prepaid pricing &rarr;</a></p>
+<section><div class="container"><div class="section-head"><h2>Speedway Lawn Mowing Pricing</h2><p>Standard rates apply here with no travel surcharge.</p></div><p>One-time cuts start at $50 for small lawns, $65 for medium, and $80+ for large. Every standard visit includes mowing, trimming, edging, and blower cleanup. Weekly visits start at $45 for a small lawn. Overgrown grass adds $35 to the online estimate; the final quote depends on the extra work. We confirm your price before mowing.</p><p><a href="/lawn-mowing-indianapolis#pricing">Compare weekly, every-other-week, and prepaid pricing &rarr;</a></p>
 <p>Ask for an Economy Plan quote for mowing and blow-off.</p><div class="area-links"><a href="/lawn-mowing-indianapolis">Indianapolis</a><a href="/lawn-mowing-avon">Avon</a><a href="/lawn-mowing-plainfield">Plainfield</a><a href="/lawn-mowing-brownsburg">Brownsburg</a><a href="/one-time-lawn-mowing-indianapolis">One-Time Cuts</a><a href="/overgrown-lawn-mowing-indianapolis">Overgrown Lawns</a></div></div></section>
 
 <section class="band"><div class="container"><div class="section-head"><h2>On the West Side Every Week</h2><p>Speedway sits right in the middle of our route — between Indianapolis proper and the Hendricks County towns we serve daily. From the streets off Main Street to the neighborhoods around the Indianapolis Motor Speedway, the whole 46224 area gets regular coverage all season.</p></div><div class="grid-3"><div class="card"><h3>Race-Season Ready</h3><p>May brings crowds, and plenty of Speedway homeowners rent driveways or host guests. A fresh cut before race weekends keeps the place sharp — book a <a href="/one-time-lawn-mowing-indianapolis">one-time cut</a> or stay on schedule all month; we work around event traffic either way.</p></div><div class="card"><h3>Rentals &amp; Family Homes</h3><p>We mow for owner-occupants, landlords, and folks helping out elderly parents' homes alike. Text-based scheduling and digital payment make remote management easy.</p></div><div class="card"><h3>Full Yard Care</h3><p>Beyond mowing, Speedway customers use our <a href="/yard-cleanup-indianapolis">yard cleanup</a>, <a href="/leaf-cleanup">leaf cleanup</a>, and <a href="/weed-pulling-indianapolis">hand weed-pulling</a> services.</p></div></div></div></section>
 
-<section><div class="container"><div class="section-head"><h2>What Customers Say</h2></div><div class="card"><p>"Great Service, highly recommended."</p><p><strong>— Shakir Mohammed</strong>, Google Review ★★★★★</p></div></div></section>
+<!-- reviews:begin -->
+<section id="service-reviews" class="lx-sec lx-sec--ivory lx-sec--tight" aria-labelledby="service-reviews-heading">
+  <div class="lx-wrap">
+    <div class="lx-head">
+      <div class="lx-eyebrow">Customer Feedback</div>
+      <h2 id="service-reviews-heading">Lawn Mowing Reviews</h2>
+    </div>
+    <!-- TODO (reviews:mowing): Add verified Lawn mowing quotes to data/reviews.json. -->
+    <div class="lx-grid lx-grid--2">
+      <figure class="lx-card lx-review">
+        <div class="lx-review__stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Always shows up and is reliable and reasonable. Great job with every cut!!!”</blockquote>
+        <figcaption><span class="lx-review__avi" aria-hidden="true">NH</span><span>Nanci Hines<small>Google Review · Lawn mowing</small></span></figcaption>
+      </figure>
+    </div>
+    <div class="lx-actions lx-actions--top">
+      <a href="/reviews" class="lx-btn lx-btn--dark">Reviews &amp; Feedback</a>
+    </div>
+  </div>
+</section>
+<!-- reviews:end -->
 
-<section class="band"><div class="container"><div class="section-head"><h2>Speedway Lawn Mowing FAQs</h2><p>Answers for Speedway homeowners and landlords.</p></div><div class="faq-list"><div class="faq-item"><h3>What will my Speedway lot cost?</h3><p>Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80 for large. Weekly pay-per-visit mowing starts at $45, $55, and $70. Every-other-week mowing starts at $50, $65, and $80 per visit. Prepay saves $5 per cut. Overgrown lawns are quoted based on the extra work.</p></div><div class="faq-item"><h3>My backyard gate is narrow — can you get in?</h3><p>Yes. Standard walk gates are no problem; the backyard gets the same full cut as the front.</p></div><div class="faq-item"><h3>Do you mow rental properties?</h3><p>Yes. Landlords can set up recurring service by text and pay digitally — you never need to be on site.</p></div><div class="faq-item"><h3>The lawn's overgrown between tenants — can you fix it?</h3><p>Yes. Overgrown lawns are quoted based on the extra work. We confirm your price before mowing. See our <a href="/overgrown-lawn-mowing-indianapolis">overgrown lawn service</a>.</p></div></div></div></section>
+<section class="band"><div class="container"><div class="section-head"><h2>Speedway Lawn Mowing FAQs</h2><p>Answers for Speedway homeowners and landlords.</p></div><div class="faq-list"><div class="faq-item"><h3>What will my Speedway lot cost?</h3><p>Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80+ for large. Weekly pay-per-visit mowing starts at $45, $55, and $70+. Every-other-week mowing starts at $50, $65, and $80+ per visit. Prepay saves $5 per cut on scheduled packages. Overgrown grass adds $35 to the online estimate; the final quote depends on the extra work.</p></div><div class="faq-item"><h3>My backyard gate is narrow — can you get in?</h3><p>Yes. Standard walk gates are no problem; the backyard gets the same full cut as the front.</p></div><div class="faq-item"><h3>Do you mow rental properties?</h3><p>Yes. Landlords can set up recurring service by text and pay digitally — you never need to be on site.</p></div><div class="faq-item"><h3>The lawn's overgrown between tenants — can you fix it?</h3><p>Yes. Overgrown grass adds $35 to the online estimate; the final quote depends on the extra work. We confirm your price before mowing. See our <a href="/overgrown-lawn-mowing-indianapolis">overgrown lawn service</a>.</p></div></div></div></section>
 
 <section class="cta"><div class="container"><h2>Want a fast Speedway mowing quote?</h2><a class="btn btn-gold" href="/?city=Speedway#contact">Request a Free Quote</a></div></section>
 </main>
@@ -161,7 +247,7 @@
       <div>
         <h2>Service Areas</h2>
         <ul>
-          <li><a href="/lawn-mowing-indianapolis">Indianapolis</a></li>
+          <li><a href="/lawn-care-indianapolis-in">Indianapolis</a></li>
           <li><a href="/lawn-mowing-avon">Avon</a></li>
           <li><a href="/lawn-mowing-plainfield">Plainfield</a></li>
           <li><a href="/lawn-mowing-brownsburg">Brownsburg</a></li>
@@ -179,9 +265,11 @@
           <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
           <li><a href="/best-grass-height-indianapolis-in">Best Grass Height</a></li>
           <li><a href="/weed-control-tips-indianapolis-in">Weed Control Tips</a></li>
+          <li><a href="/indianapolis-leaf-pickup-guide">Indianapolis Leaf Pickup Guide</a></li>
           <li><a href="/lawn-care-products">Lawn Care Products</a></li>
           <li><a href="/house-of-the-month">House of the Month</a></li>
-          <li><a href="/reviews">Leave a Review</a></li>
+          <li><a href="/reviews">Customer Reviews</a></li>
+          <li><a href="/subcontractors-2027">2027 Service Partner Application</a></li>
         </ul>
       </div>
     </div>

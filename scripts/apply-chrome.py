@@ -1,141 +1,132 @@
 #!/usr/bin/env python3
-"""Stamp the shared header, footer and sticky CTA into every page.
+"""Render the site's shared navigation and footer into tracked static HTML.
 
-The site is plain static HTML with no build step, so the shared chrome is
-duplicated in each file between marker comments:
-
-    <!-- lx:header --> ... <!-- /lx:header -->
-    <!-- lx:footer --> ... <!-- /lx:footer -->
-
-Edit HEADER / FOOTER below, then run:  python3 scripts/apply-chrome.py
-Only the text between the markers is replaced; page content is untouched.
+Source templates live under scripts/templates. No JavaScript or server-side
+includes are required to display the generated crawlable header and footer.
+Only the two delimited regions are replaced in each marketing/content page.
+Run this script after template changes, or pass --check to detect drift.
 """
-import pathlib
+import argparse
+import html
 import re
 import sys
+from pathlib import Path
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {"goldknock-coming-soon.html", "thank-you.html"}
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent
 
-HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
-<div class="lx-topbar promo-banner"><strong>Gutter cleaning from $99</strong> &mdash; one-story homes, cleared and flush-tested. Booking now before the freeze. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
-<header class="lx-header">
-  <div class="lx-wrap lx-header__in">
-    <a class="lx-logo" href="/" aria-label="Indy Mow Masters home">
-      <img src="/logo-128.png" alt="" width="128" height="128" decoding="async" />
-      <span>Indy Mow Masters<small>Your Yard. Done Right.</small></span>
-    </a>
-    <nav class="lx-nav" id="lx-nav" aria-label="Main">
-      <a href="/lawn-mowing-indianapolis">Lawn Mowing</a>
-      <a href="/gutter-cleaning" class="lx-nav__hot">Gutter Cleaning</a>
-      <a href="/mulch-installation-indianapolis">Mulching</a>
-      <a href="/leaf-cleanup">Leaf Cleanup</a>
-      <a href="/lawn-care-indianapolis-in">Services</a>
-      <a href="/lawn-care-tips-indianapolis-in">Tips</a>
-      <a href="/lawn-care-products">Products</a>
-      <a href="/spring-cleanup" class="lx-nav__pill">Spring 2027 List</a>
-    </nav>
-    <div class="lx-header__side">
-      <a class="lx-phone" href="tel:3175142861" aria-label="Call Indy Mow Masters at 317-514-2861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>(317) 514-2861</a>
-      <button class="lx-burger" type="button" aria-controls="lx-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
-    </div>
-  </div>
-</header>"""
+# These independent/utility screens do not use the marketing shell. Keep the
+# account and owner screens, the voice widget route, and GoldKnock's
+# standalone brand shell intact. The Google file is a token.
+UTILITY_PAGES = {
+    "account.html",
+    "owner-square.html",
+    "talk-to-rook.html",
+    "goldknock-coming-soon.html",
+}
 
-FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-label="Quick contact options">
-  <a href="tel:3175142861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>Call</a>
-  <a href="sms:3175142861"><svg aria-hidden="true"><use href="/icons.svg#message"/></svg>Text</a>
-  <a href="{QUOTE}">Free Quote</a>
-</div>
-<footer class="lx-footer">
-  <div class="lx-wrap">
-    <div class="lx-footer__grid">
-      <div class="lx-footer__brand">
-        <img src="/logo-128.png" alt="Indy Mow Masters" width="128" height="128" loading="lazy" decoding="async" />
-        <p>Owner-operated lawn care, gutter cleaning and landscape work for Indianapolis and the west side. Flat rates, no contracts.</p>
-        <a class="lx-footer__tel" href="tel:3175142861">(317) 514-2861</a>
-        <p><a href="mailto:indymowmasters@gmail.com">indymowmasters@gmail.com</a><br><a href="/account.html">Client &amp; owner sign in</a></p>
-        <p>Call or text &middot; Mon&ndash;Sat 8am&ndash;6pm<br>Licensed &amp; insured &middot; Locally owned</p>
-      </div>
-      <div>
-        <h2>Services</h2>
-        <ul>
-          <li><a href="/gutter-cleaning">Gutter Cleaning Indianapolis</a></li>
-          <li><a href="/lawn-mowing-indianapolis">Lawn Mowing Indianapolis</a></li>
-          <li><a href="/mulch-installation-indianapolis">Mulch Installation</a></li>
-          <li><a href="/leaf-cleanup">Leaf Cleanup</a></li>
-          <li><a href="/yard-cleanup-indianapolis">Yard Cleanup</a></li>
-          <li><a href="/weed-pulling-indianapolis">Weed Pulling</a></li>
-          <li><a href="/drainage-cleanup-indianapolis">Drainage Cleanup</a></li>
-          <li><a href="/overgrown-lawn-mowing-indianapolis">Overgrown Lawn Mowing</a></li>
-          <li><a href="/one-time-lawn-mowing-indianapolis">One-Time Lawn Mowing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Service Areas</h2>
-        <ul>
-          <li><a href="/lawn-mowing-indianapolis">Indianapolis</a></li>
-          <li><a href="/lawn-mowing-avon">Avon</a></li>
-          <li><a href="/lawn-mowing-plainfield">Plainfield</a></li>
-          <li><a href="/lawn-mowing-brownsburg">Brownsburg</a></li>
-          <li><a href="/lawn-mowing-speedway">Speedway</a></li>
-          <li>Whitestown &middot; Zionsville</li>
-          <li>Fishers &middot; Carmel</li>
-          <li>Meridian Hills</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Resources</h2>
-        <ul>
-          <li><a href="/spring-cleanup">2027 Spring Cleanup Sign-Up</a></li>
-          <li><a href="/lawn-care-indianapolis-in">All Lawn Care Services</a></li>
-          <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
-          <li><a href="/best-grass-height-indianapolis-in">Best Grass Height</a></li>
-          <li><a href="/weed-control-tips-indianapolis-in">Weed Control Tips</a></li>
-          <li><a href="/lawn-care-products">Lawn Care Products</a></li>
-          <li><a href="/house-of-the-month">House of the Month</a></li>
-          <li><a href="/reviews">Leave a Review</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="lx-footer__bar">
-      <p>&copy; <span data-year>2026</span> Indy Mow Masters &middot; Indianapolis, IN</p>
-      <p><a href="/privacy-policy">Privacy Policy</a></p>
-    </div>
-  </div>
-</footer>"""
+# Preserve the landing-page-to-form context the existing mobile CTA carries.
+CTA_ROUTES = {
+    "lawn-mowing-avon.html": ("/?city=Avon#contact", "Free Quote"),
+    "lawn-mowing-brownsburg.html": ("/?city=Brownsburg#contact", "Free Quote"),
+    "lawn-mowing-plainfield.html": ("/?city=Plainfield#contact", "Free Quote"),
+    "lawn-mowing-speedway.html": ("/?city=Speedway#contact", "Free Quote"),
+    "one-time-lawn-mowing-indianapolis.html": ("/?schedule=one-time#contact", "Free Quote"),
+    "overgrown-lawn-mowing-indianapolis.html": ("/?overgrown=1#contact", "Free Quote"),
+    "spring-cleanup.html": ("#contact", "Join Spring List"),
+    "subcontractors-2027.html": ("#contact", "Apply"),
+}
 
 
-def stamp(html: str, name: str, block: str) -> str:
-    pattern = re.compile(r"<!-- lx:%s -->.*?<!-- /lx:%s -->" % (name, name), re.S)
-    if not pattern.search(html):
-        raise ValueError("missing lx:%s markers" % name)
-    return pattern.sub(lambda _: "<!-- lx:%s -->\n%s\n<!-- /lx:%s -->" % (name, block, name), html, count=1)
+def has_id(page: str, value: str) -> bool:
+    return bool(re.search(r'(?:^|[\s<])id\s*=\s*([\'\"])' + re.escape(value) + r'\1', page))
+
+
+def quote_for(name: str, page: str) -> tuple[str, str]:
+    if name in CTA_ROUTES:
+        link, label = CTA_ROUTES[name]
+    elif has_id(page, "contact"):
+        link, label = "#contact", "Free Quote"
+    elif has_id(page, "quoteForm"):
+        link, label = "#quoteForm", "Free Quote"
+    else:
+        link, label = "/#contact", "Free Quote"
+    if link.startswith("#") and not has_id(page, link[1:]):
+        raise ValueError(f"missing CTA destination {link}")
+    return link, label
+
+
+def stamp(page: str, name: str, block: str) -> str:
+    start, end = f"<!-- lx:{name} -->", f"<!-- /lx:{name} -->"
+    if page.count(start) != 1 or page.count(end) != 1:
+        raise ValueError(f"expected exactly one lx:{name} marker pair")
+    before, rest = page.split(start, 1)
+    if end not in rest:
+        raise ValueError(f"lx:{name} markers are out of order")
+    return f"{before}{start}\n{block}\n{end}{rest.split(end, 1)[1]}"
+
+
+def prepare_confirmation(page: str) -> str:
+    """Adopt the branded noindex confirmation into the shared shell."""
+    header = "<!-- lx:header -->"
+    footer = "<!-- lx:footer -->"
+    if header not in page and footer not in page:
+        if page.count("<main ") != 1 or page.count("</main>") != 1:
+            raise ValueError("cannot find unique confirmation main element")
+        page = page.replace("<main ", f"{header}\n<!-- /lx:header -->\n<main ", 1)
+        page = page.replace("</main>", f"</main>\n{footer}\n<!-- /lx:footer -->", 1)
+    if not re.search(r'<script\b[^>]+src="[^"]*/luxe\.js(?:\?[^"]*)?"', page):
+        if page.count("</body>") != 1:
+            raise ValueError("cannot find unique confirmation body close")
+        page = page.replace("</body>", '<script src="/luxe.js" defer></script>\n</body>', 1)
+    return page
 
 
 def main() -> int:
-    failed = False
-    for path in sorted(ROOT.glob("*.html")):
-        if path.name in SKIP or path.name.startswith("google"):
-            continue
-        html = path.read_text(encoding="utf-8")
-        # "Free Quote" jumps to the page's own form when it has one.
-        if 'id="contact"' in html:
-            quote = "#contact"
-        elif 'id="quoteForm"' in html:
-            quote = "#quoteForm"
-        else:
-            quote = "/#contact"
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=ROOT, help="directory of static pages (defaults to repository root)")
+    cli.add_argument("--check", action="store_true", help="detect stale generated HTML without writing files")
+    options = cli.parse_args()
+    header = (SCRIPTS / "templates/header.html").read_text(encoding="utf-8").rstrip("\n")
+    footer = (SCRIPTS / "templates/footer.html").read_text(encoding="utf-8").rstrip("\n")
+    pages = [
+        p for p in sorted(options.root.glob("*.html"))
+        if p.name not in UTILITY_PAGES and not re.fullmatch(r"google[a-z0-9]+\.html", p.name)
+    ]
+    if not pages:
+        print(f"No marketing pages found under {options.root}", file=sys.stderr)
+        return 1
+
+    edits = []
+    failures = []
+    for path in pages:
+        # Read bytes so the regions outside of our markers are not normalized.
+        original = path.read_bytes().decode("utf-8")
         try:
-            out = stamp(stamp(html, "header", HEADER), "footer", FOOTER.replace("{QUOTE}", quote))
-        except ValueError as err:
-            print("SKIPPED %s: %s" % (path.name, err))
-            failed = True
-            continue
-        if out != html:
-            path.write_text(out, encoding="utf-8")
-            print("updated %s" % path.name)
-    return 1 if failed else 0
+            page = prepare_confirmation(original) if path.name == "thank-you.html" else original
+            if not has_id(page, "main"):
+                raise ValueError('missing skip-link target #main')
+            url, label = quote_for(path.name, page)
+            rendered = stamp(stamp(page, "header", header), "footer", footer.format(
+                QUOTE_URL=html.escape(url, quote=True),
+                QUOTE_LABEL=html.escape(label),
+            ))
+            if original != rendered:
+                edits.append((path, rendered))
+        except ValueError as error:
+            failures.append(f"{path.name}: {error}")
+
+    if failures:
+        print("\n".join(failures), file=sys.stderr)
+        return 1
+    if options.check and edits:
+        print("Stale shared chrome: " + ", ".join(path.name for path, _ in edits), file=sys.stderr)
+        return 1
+    for path, rendered in edits:
+        path.write_bytes(rendered.encode("utf-8"))
+        print(f"updated {path.name}")
+    print(f"Shared chrome: {len(pages)} marketing/content pages checked.")
+    return 0
 
 
 if __name__ == "__main__":

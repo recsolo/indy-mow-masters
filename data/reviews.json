@@ -1,0 +1,48 @@
+{
+  "feedbackPath": "/reviews",
+  "services": {
+    "mowing": "Lawn mowing",
+    "gutters": "Gutter cleaning",
+    "drainage": "Drainage cleanup",
+    "cleanup": "Yard cleanup",
+    "leaf-cleanup": "Leaf cleanup",
+    "spring-cleanup": "Spring cleanup",
+    "mulching": "Mulching",
+    "weeding": "Weed pulling",
+    "general": "General service"
+  },
+  "reviews": [
+    {
+      "author": "Nanci Hines",
+      "initials": "NH",
+      "rating": 5,
+      "source": "Google Review",
+      "service": "mowing",
+      "quote": "Always shows up and is reliable and reasonable. Great job with every cut!!!"
+    },
+    {
+      "author": "Solving Crimes",
+      "initials": "SC",
+      "rating": 5,
+      "source": "Google Review",
+      "service": "general",
+      "quote": "Mike is very professional. I appreciate him being on time and courteous. Our yard looks so good afterwards. He's great!!!"
+    },
+    {
+      "author": "Terri Strunk-Olivier",
+      "initials": "TS",
+      "rating": 5,
+      "source": "Google Review",
+      "service": "general",
+      "quote": "Mike is very dependable. He is always here when he says he will be and he does a great job. I highly recommend him."
+    },
+    {
+      "author": "Shakir Mohammed",
+      "initials": "SM",
+      "rating": 5,
+      "source": "Google Review",
+      "service": "general",
+      "quote": "Great Service, highly recommended."
+    }
+  ]
+}

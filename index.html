@@ -43,7 +43,14 @@
   "telephone": "+13175142861",
   "email": "indymowmasters@gmail.com",
   "paymentAccepted": "Cash, Credit Card, Venmo, Cash App, PayPal, Apple Pay",
-  "knowsAbout": ["Lawn mowing", "Gutter cleaning", "Mulch installation", "Leaf removal", "Yard cleanup", "Weed pulling"],
+  "knowsAbout": [
+    "Lawn mowing",
+    "Gutter cleaning",
+    "Mulch installation",
+    "Leaf removal",
+    "Yard cleanup",
+    "Weed pulling"
+  ],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Indianapolis",
@@ -51,23 +58,62 @@
     "addressCountry": "US"
   },
   "areaServed": [
-    { "@type": "City", "name": "Indianapolis" },
-    { "@type": "City", "name": "Avon" },
-    { "@type": "City", "name": "Plainfield" },
-    { "@type": "City", "name": "Brownsburg" },
-    { "@type": "City", "name": "Speedway" },
-    { "@type": "City", "name": "Whitestown" },
-    { "@type": "City", "name": "Zionsville" },
-    { "@type": "City", "name": "Fishers" },
-    { "@type": "City", "name": "Carmel" },
-    { "@type": "City", "name": "Meridian Hills" }
+    {
+      "@type": "City",
+      "name": "Indianapolis"
+    },
+    {
+      "@type": "City",
+      "name": "Avon"
+    },
+    {
+      "@type": "City",
+      "name": "Plainfield"
+    },
+    {
+      "@type": "City",
+      "name": "Brownsburg"
+    },
+    {
+      "@type": "City",
+      "name": "Speedway"
+    },
+    {
+      "@type": "City",
+      "name": "Whitestown"
+    },
+    {
+      "@type": "City",
+      "name": "Zionsville"
+    },
+    {
+      "@type": "City",
+      "name": "Fishers"
+    },
+    {
+      "@type": "City",
+      "name": "Carmel"
+    },
+    {
+      "@type": "City",
+      "name": "Meridian Hills"
+    }
   ],
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "08:00",
-    "closes": "18:00"
-  }],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    }
+  ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Lawn Care and Gutter Cleaning Services",
@@ -76,7 +122,7 @@
         "@type": "Offer",
         "name": "Small Yard Weekly Lawn Mowing",
         "description": "Starting price per weekly pay-per-visit cut. Includes mowing, trimming, edging, and blower cleanup.",
-        "price": "40.00",
+        "price": "45.00",
         "priceCurrency": "USD"
       },
       {
@@ -153,7 +199,7 @@
       "name": "How much does lawn mowing cost in Indianapolis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80 for large. Weekly pay-per-visit mowing starts at $45, $55, and $70. Every-other-week mowing starts at $50, $65, and $80 per visit. Prepay saves $5 per cut. Overgrown grass adds $35 to the online estimate. We confirm the final price after reviewing the lawn."
+        "text": "Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80+ for large. Weekly pay-per-visit mowing starts at $45, $55, and $70+. Every-other-week mowing starts at $50, $65, and $80+ per visit. Prepay saves $5 per cut on scheduled packages. Overgrown grass adds $35 to the online estimate. We confirm the final price after reviewing the lawn."
       }
     },
     {
@@ -222,7 +268,7 @@
 
 <!-- lx:header -->
 <a class="lx-skip" href="#main">Skip to content</a>
-<div class="lx-topbar promo-banner"><strong>Gutter cleaning from $99</strong> &mdash; one-story homes, cleared and flush-tested. Booking now before the freeze. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
+<div class="lx-topbar promo-banner"><strong>One-story gutter cleaning</strong> &mdash; clear debris and get downspouts flowing again. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
 <header class="lx-header">
   <div class="lx-wrap lx-header__in">
     <a class="lx-logo" href="/" aria-label="Indy Mow Masters home">
@@ -369,7 +415,7 @@
     </div>
 
     <div class="lx-grid lx-grid--3 mowing-rates">
-      <article class="lx-card mowing-rate" data-yard-rate="Small" data-single="50" data-weekly="45" data-alternate="50">
+      <article class="lx-card mowing-rate" data-yard-rate="Small" data-single="50" data-weekly="45" data-alternate="50" data-prepay-discount="5" data-weekly-cuts="4" data-alternate-cuts="2">
         <h3>Small Lawn</h3>
         <p class="mowing-rate__size">Under 5,000 sq ft of lawn</p>
         <dl>
@@ -381,7 +427,7 @@
         </dl>
         <a href="#contact" class="lx-btn lx-btn--dark lx-btn--sm" data-yard="Small">Quote my small lawn &rarr;</a>
       </article>
-      <article class="lx-card mowing-rate" data-yard-rate="Medium" data-single="65" data-weekly="55" data-alternate="65">
+      <article class="lx-card mowing-rate" data-yard-rate="Medium" data-single="65" data-weekly="55" data-alternate="65" data-prepay-discount="5" data-weekly-cuts="4" data-alternate-cuts="2">
         <h3>Medium Lawn</h3>
         <p class="mowing-rate__size">5,000–10,000 sq ft of lawn</p>
         <dl>
@@ -393,15 +439,15 @@
         </dl>
         <a href="#contact" class="lx-btn lx-btn--dark lx-btn--sm" data-yard="Medium">Quote my medium lawn &rarr;</a>
       </article>
-      <article class="lx-card mowing-rate" data-yard-rate="Large" data-single="80" data-weekly="70" data-alternate="80">
+      <article class="lx-card mowing-rate" data-yard-rate="Large" data-single="80" data-weekly="70" data-alternate="80" data-prepay-discount="5" data-weekly-cuts="4" data-alternate-cuts="2">
         <h3>Large Lawn</h3>
         <p class="mowing-rate__size">Over 10,000 sq ft of lawn</p>
         <dl>
           <dt>One-time cut</dt><dd>$80+</dd>
           <dt>Weekly <small>per visit</small></dt><dd>$70+</dd>
           <dt>Every other week <small>per visit</small></dt><dd>$80+</dd>
-          <dt>Weekly prepay <small>4 cuts</small></dt><dd>$260 <small>$65 per cut</small></dd>
-          <dt>Every-other-week prepay <small>2 cuts</small></dt><dd>$150 <small>$75 per cut</small></dd>
+          <dt>Weekly prepay <small>4 cuts</small></dt><dd>$260+ <small>$65+ per cut</small></dd>
+          <dt>Every-other-week prepay <small>2 cuts</small></dt><dd>$150+ <small>$75+ per cut</small></dd>
         </dl>
         <a href="#contact" class="lx-btn lx-btn--dark lx-btn--sm" data-yard="Large">Quote my large lawn &rarr;</a>
       </article>
@@ -412,7 +458,7 @@
       <p><strong>Starting prices.</strong> Rates depend on lawn size, condition, and access. We confirm your quote before mowing. Overgrown grass adds $35 to the online estimate. We confirm the final price after reviewing the lawn.</p>
       <p><strong>Your first cut.</strong> New customers usually start at the one-time rate. If you continue, recurring or prepaid pricing begins on your next scheduled visit. If we have already reviewed your lawn and confirmed it is well maintained, you may be able to start with recurring or prepaid pricing on your first visit.</p>
       <p><strong>Recurring mowing.</strong> Choose weekly or every-other-week service and pay per visit. Every-other-week service costs more per visit because the lawn has an extra week of growth.</p>
-      <p><strong>Prepaid packages.</strong> Pay up front for four weekly cuts or two every-other-week cuts. You save $5 per visit compared with the regular price for the same schedule, or $20 on the weekly package and $10 on the every-other-week package.</p>
+      <p><strong>Prepaid packages.</strong> Pay up front for 4 weekly cuts or 2 every-other-week cuts. You save $5 per visit compared with the regular price for the same schedule, or $20 on the weekly package and $10 on the every-other-week package.</p>
     </div>
 
     <div class="lx-rows">
@@ -710,40 +756,42 @@
 </section>
 
 <!-- ─── REVIEWS ─── -->
-<section id="reviews" class="lx-sec lx-sec--ivory">
+<!-- reviews:begin -->
+<section id="reviews" class="lx-sec lx-sec--ivory lx-sec--tight" aria-labelledby="reviews-heading">
   <div class="lx-wrap">
     <div class="lx-head">
-      <div class="lx-eyebrow">Customer Reviews</div>
-      <h2>What Indianapolis Homeowners Say About Indy Mow Masters</h2>
-      <p>Real Google reviews from real Indianapolis homeowners.</p>
+      <div class="lx-eyebrow">Customer Feedback</div>
+      <h2 id="reviews-heading">What Customers Say About Indy Mow Masters</h2>
     </div>
+    <!-- TODO (reviews:general): Add verified General service quotes to data/reviews.json. -->
     <div class="lx-grid lx-grid--4">
-      <figure class="lx-card lx-review lx-reveal" data-tilt>
+      <figure class="lx-card lx-review">
         <div class="lx-review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>"Always shows up and is reliable and reasonable. Great job with every cut!!!"</blockquote>
-        <figcaption><span class="lx-review__avi" aria-hidden="true">NH</span><span>Nanci Hines<small>Google Review</small></span></figcaption>
+        <blockquote>“Always shows up and is reliable and reasonable. Great job with every cut!!!”</blockquote>
+        <figcaption><span class="lx-review__avi" aria-hidden="true">NH</span><span>Nanci Hines<small>Google Review · Lawn mowing</small></span></figcaption>
       </figure>
-      <figure class="lx-card lx-review lx-reveal" data-tilt>
+      <figure class="lx-card lx-review">
         <div class="lx-review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>"Mike is very professional. I appreciate him being on time and courteous. Our yard looks so good afterwards. He's great!!!"</blockquote>
-        <figcaption><span class="lx-review__avi" aria-hidden="true">SC</span><span>Solving Crimes<small>Google Review</small></span></figcaption>
+        <blockquote>“Mike is very professional. I appreciate him being on time and courteous. Our yard looks so good afterwards. He&#x27;s great!!!”</blockquote>
+        <figcaption><span class="lx-review__avi" aria-hidden="true">SC</span><span>Solving Crimes<small>Google Review · General service</small></span></figcaption>
       </figure>
-      <figure class="lx-card lx-review lx-reveal" data-tilt>
+      <figure class="lx-card lx-review">
         <div class="lx-review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>"Mike is very dependable. He is always here when he says he will be and he does a great job. I highly recommend him."</blockquote>
-        <figcaption><span class="lx-review__avi" aria-hidden="true">TS</span><span>Terri Strunk-Olivier<small>Google Review</small></span></figcaption>
+        <blockquote>“Mike is very dependable. He is always here when he says he will be and he does a great job. I highly recommend him.”</blockquote>
+        <figcaption><span class="lx-review__avi" aria-hidden="true">TS</span><span>Terri Strunk-Olivier<small>Google Review · General service</small></span></figcaption>
       </figure>
-      <figure class="lx-card lx-review lx-reveal" data-tilt>
+      <figure class="lx-card lx-review">
         <div class="lx-review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>"Great Service, highly recommended."</blockquote>
-        <figcaption><span class="lx-review__avi" aria-hidden="true">SM</span><span>Shakir Mohammed<small>Google Review</small></span></figcaption>
+        <blockquote>“Great Service, highly recommended.”</blockquote>
+        <figcaption><span class="lx-review__avi" aria-hidden="true">SM</span><span>Shakir Mohammed<small>Google Review · General service</small></span></figcaption>
       </figure>
     </div>
     <div class="lx-actions lx-actions--top">
-      <a href="/reviews" class="lx-btn lx-btn--dark">Leave a Review</a>
+      <a href="/reviews" class="lx-btn lx-btn--dark">Reviews &amp; Feedback</a>
     </div>
   </div>
 </section>
+<!-- reviews:end -->
 
 <!-- ─── SERVICE AREAS ─── -->
 <section id="areas" class="lx-sec lx-sec--dark">
@@ -789,7 +837,7 @@
     <div class="lx-faq">
       <details open>
         <summary><h3>How much does lawn mowing cost in Indianapolis?</h3></summary>
-        <p>Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80 for large. Weekly pay-per-visit mowing starts at $45, $55, and $70. Every-other-week mowing starts at $50, $65, and $80 per visit. Prepay saves $5 per cut. Overgrown grass adds $35 to the online estimate. We confirm the final price after reviewing the lawn.</p>
+        <p>Standard one-time cuts start at $50 for small lawns, $65 for medium, and $80+ for large. Weekly pay-per-visit mowing starts at $45, $55, and $70+. Every-other-week mowing starts at $50, $65, and $80+ per visit. Prepay saves $5 per cut on scheduled packages. Overgrown grass adds $35 to the online estimate. We confirm the final price after reviewing the lawn.</p>
       </details>
       <details>
         <summary><h3>How much does gutter cleaning cost in Indianapolis?</h3></summary>
@@ -925,7 +973,7 @@
       <div>
         <h2>Service Areas</h2>
         <ul>
-          <li><a href="/lawn-mowing-indianapolis">Indianapolis</a></li>
+          <li><a href="/lawn-care-indianapolis-in">Indianapolis</a></li>
           <li><a href="/lawn-mowing-avon">Avon</a></li>
           <li><a href="/lawn-mowing-plainfield">Plainfield</a></li>
           <li><a href="/lawn-mowing-brownsburg">Brownsburg</a></li>
@@ -943,9 +991,11 @@
           <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
           <li><a href="/best-grass-height-indianapolis-in">Best Grass Height</a></li>
           <li><a href="/weed-control-tips-indianapolis-in">Weed Control Tips</a></li>
+          <li><a href="/indianapolis-leaf-pickup-guide">Indianapolis Leaf Pickup Guide</a></li>
           <li><a href="/lawn-care-products">Lawn Care Products</a></li>
           <li><a href="/house-of-the-month">House of the Month</a></li>
-          <li><a href="/reviews">Leave a Review</a></li>
+          <li><a href="/reviews">Customer Reviews</a></li>
+          <li><a href="/subcontractors-2027">2027 Service Partner Application</a></li>
         </ul>
       </div>
     </div>
@@ -957,7 +1007,7 @@
 </footer>
 <!-- /lx:footer -->
 
-<script src="/luxe.js?v=booking-flow" defer></script>
+<script src="/luxe.js?v=mowing-price-config" defer></script>
 <script src="/service-pages.js" defer></script>
 </body>
 </html>

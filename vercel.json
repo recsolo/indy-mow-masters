@@ -1,6 +1,60 @@
 {
   "redirects": [
     {
+      "source": "/index.html:slash(/)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "^indymowmasters\\.com$"
+        }
+      ],
+      "destination": "https://www.indymowmasters.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^indymowmasters\\.com$"
+        }
+      ],
+      "destination": "https://www.indymowmasters.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^indymowmasters\\.com$"
+        }
+      ],
+      "destination": "https://www.indymowmasters.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^indymowmasters\\.com$"
+        }
+      ],
+      "destination": "https://www.indymowmasters.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html:slash(/)?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|reviews|spring-cleanup|subcontractors-2027|thank-you|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "destination": "/:path",
+      "statusCode": 301
+    },
+    {
       "source": "/leaf-cleanup-indianapolis",
       "destination": "/leaf-cleanup",
       "permanent": true
@@ -33,16 +87,6 @@
     {
       "source": "/gutters",
       "destination": "/gutter-cleaning",
-      "permanent": true
-    },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/:path(gutter-cleaning|indianapolis-leaf-pickup-guide|lawn-care-indianapolis-in|lawn-care-products|lawn-mowing-indianapolis|leaf-cleanup|yard-cleanup-indianapolis).html",
-      "destination": "/:path",
       "permanent": true
     },
     {

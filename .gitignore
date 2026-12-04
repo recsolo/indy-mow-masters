@@ -1,2 +1,6 @@
 .vercel
 .claude/
+
+# Python site tooling
+__pycache__/
+*.py[cod]

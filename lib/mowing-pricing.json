@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "yards": {
+    "Small": {"weekly": 45, "alternate": 50, "single": 50, "openEnded": false},
+    "Medium": {"weekly": 55, "alternate": 65, "single": 65, "openEnded": false},
+    "Large": {"weekly": 70, "alternate": 80, "single": 80, "openEnded": true}
+  },
+  "prepay": {"discountPerCut": 5, "weeklyCuts": 4, "alternateCuts": 2},
+  "overgrowthEstimate": 35
+}

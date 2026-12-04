@@ -177,6 +177,12 @@ $reviewsPagePath = Join-Path $root 'reviews.html'
 if (Test-Path -LiteralPath $reviewsPagePath) {
   $reviewsHtml = Get-Content -Raw -LiteralPath $reviewsPagePath
   Test-Contains -Html $reviewsHtml -Needle 'https://g.page/r/Cd_GEPdH7Mj-EAE/review' -Context 'reviews.html'
+  foreach ($required in @('honest review', 'tel:3175142861', 'sms:3175142861')) {
+    Test-Contains -Html $reviewsHtml -Needle $required -Context 'reviews.html'
+  }
+  if ($reviewsHtml -match '(?i)review request text you can share|copy this into a text|if we earned a strong review') {
+    $failures.Add('reviews.html must not expose internal instructions or gate Google reviews')
+  }
   if ($reviewsHtml -like '*https://www.google.com/search?q=Indy+Mow+Masters+reviews*') {
     $failures.Add('reviews.html should not use the generic Google review search link')
   }
@@ -231,11 +237,16 @@ $seoPagePath = Join-Path $root 'lawn-care-indianapolis-in.html'
 if (Test-Path -LiteralPath $seoPagePath) {
   $seoPage = Get-Content -Raw -LiteralPath $seoPagePath
   foreach ($required in @(
-    '<title>Professional Lawn Care Services in Indianapolis, IN | Indy Mow Masters</title>',
-    '<meta name="description" content="Indy Mow Masters provides professional lawn care, mowing, trimming, edging, and yard maintenance services in Indianapolis, IN. Schedule reliable lawn service today."',
+    '<title>Indianapolis Lawn Care & Yard Services | Indy Mow Masters</title>',
+    '<meta name="description" content="Find local lawn mowing, one-story gutter cleaning, mulching, leaf removal, drainage cleanup, and spring yard cleanup in Indianapolis.',
     '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-indianapolis-in" />',
-    'Professional Lawn Care Services for a Healthy, Green Yard',
-    'Schedule Lawn Care Service',
+    '<h1>Lawn Care &amp; Yard Services in Indianapolis</h1>',
+    'href="/lawn-mowing-indianapolis"',
+    'href="/gutter-cleaning"',
+    'href="/mulch-installation-indianapolis"',
+    'href="/leaf-cleanup"',
+    'href="/drainage-cleanup-indianapolis"',
+    'href="/spring-cleanup"',
     'Get a Free Estimate',
     'BreadcrumbList',
     'FAQPage'
@@ -386,6 +397,11 @@ foreach ($rule in ($vercel | ConvertFrom-Json).headers) {
       if ($header.value -notlike "*script-src-attr 'none'*") {
         $failures.Add('Account CSP must block inline event handlers')
       }
+    } elseif ($rule.source -eq '/talk-to-rook.html') {
+      # The hosted widget needs its own media, fonts and connection allowances.
+      if ($header.value -notlike '*https://*.elevenlabs.io*' -or $header.value -notlike "*script-src-attr 'none'*") {
+        $failures.Add('Talk to Rook CSP must permit the ElevenLabs widget and block inline event handlers')
+      }
     } elseif ($header.value -like "*'unsafe-inline'*") {
       $failures.Add("Site CSP should not include 'unsafe-inline'")
     }
@@ -394,21 +410,26 @@ foreach ($rule in ($vercel | ConvertFrom-Json).headers) {
 
 # The retired leaf page must 301 to the consolidated /leaf-cleanup URL so the
 # two pages never compete for the same query again.
-foreach ($required in @('"redirects"', '"source": "/leaf-cleanup-indianapolis"', '"destination": "/leaf-cleanup"', '"permanent": true')) {
-  Test-Contains -Html $vercel -Needle $required -Context 'vercel.json (leaf redirect)'
+$leafRedirect = ($vercel | ConvertFrom-Json).redirects |
+  Where-Object { $_.source -eq '/leaf-cleanup-indianapolis' -and -not $_.has } |
+  Select-Object -First 1
+if (-not $leafRedirect -or $leafRedirect.destination -ne '/leaf-cleanup' -or
+    ($leafRedirect.statusCode -ne 301 -and $leafRedirect.statusCode -ne 308 -and $leafRedirect.permanent -ne $true)) {
+  $failures.Add('vercel.json must permanently redirect the old leaf cleanup URL')
 }
 
-# Seasonal pages: published pricing, the fall promo, and the qualifying
+# Seasonal pages: published pricing, the spring signup promo, and the qualifying
 # form fields are the whole point of these pages — guard all three.
 $gutterPath = Join-Path $root 'gutter-cleaning.html'
 if (Test-Path -LiteralPath $gutterPath) {
   $gutter = Get-Content -Raw -LiteralPath $gutterPath
   foreach ($required in @(
-    '<title>Gutter Cleaning Indianapolis IN | From $99 | 1-Story Homes | Indy Mow Masters</title>',
+    '<title>One-Story Gutter Cleaning in Indianapolis | From $99</title>',
     '<link rel="canonical" href="https://www.indymowmasters.com/gutter-cleaning" />',
     '1-Story Homes Only',
     'promo-banner',
-    'Late-Fall',
+    'href="/spring-cleanup#contact"',
+    'Join the 2027 Spring Cleanup Sign-Up Sheet',
     'name="preferred_timing"',
     'name="email"',
     'process-steps',
@@ -445,7 +466,7 @@ if (Test-Path -LiteralPath $leafPath) {
     'Bag &amp; Leave',
     'Full Haul Away',
     'Leaf Volume Changes Everything',
-    'Early List',
+    'Spring 2027 List',
     'name="leaf_coverage"',
     'name="preferred_timing"',
     'BreadcrumbList',
@@ -455,7 +476,7 @@ if (Test-Path -LiteralPath $leafPath) {
   }
 
   # Full tier matrix: every published price must be present.
-  foreach ($price in @('>$40<', '>$60<', '>$80<', '>$99<', '>$149<', '>$199<', '>$169<', '>$249<', '>$349<')) {
+  foreach ($price in @('>$59<', '>$69<', '>$89<', '>$119<', '>$159<', '>$219<', '>$189<', '>$269<', '>$349<')) {
     if ($leaf -notlike "*$price*") {
       $failures.Add("leaf-cleanup.html missing tier price $price")
     }
