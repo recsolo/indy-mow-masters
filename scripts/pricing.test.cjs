@@ -10,10 +10,18 @@ const start = source.indexOf(marker);
 assert.ok(start >= 0, 'mowing estimate script exists');
 const script = source.slice(start);
 
-function estimate(frequency, grass = 'No', city = 'Indianapolis', rate = 40) {
+const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const cards = [...homepage.matchAll(/<article\b[^>]*data-yard-rate="[^"]+"[^>]*>/g)].map(([tag]) => ({
+  dataset: Object.fromEntries([...tag.matchAll(/data-([a-z-]+)="([^"]+)"/g)].map(([, key, value]) => [
+    key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value,
+  ])),
+}));
+assert.equal(cards.length, 3);
+
+function estimate(frequency, size = 'Small', grass = 'No', city = 'Indianapolis') {
   const form = { elements: {
     service: { value: 'Lawn Mowing' },
-    yard_size: { selectedOptions: [{ dataset: { rate: String(rate) } }] },
+    yard_size: { selectedOptions: [{ dataset: { size } }] },
     service_plan: { selectedIndex: 0 },
     city: { value: city },
     overgrown_grass: { value: grass },
@@ -21,30 +29,28 @@ function estimate(frequency, grass = 'No', city = 'Indianapolis', rate = 40) {
   }, addEventListener() {} };
   const output = { textContent: '', closest: () => form };
   vm.runInNewContext(script, {
-    document: { getElementById: () => output, querySelectorAll: () => [] },
-    window: { addEventListener() {} },
+    document: { getElementById: () => output, querySelectorAll: selector => selector === '[data-yard-rate]' ? cards : [] },
+    window: { location: { search: '' }, addEventListener() {} },
+    URLSearchParams,
   });
   return output.textContent;
 }
 
-test('regular weekly visit is not discounted', () => {
-  assert.match(estimate('Weekly'), /\$40 per visit/);
+const schedules = ['Weekly', 'Biweekly', 'One-time quote', 'Weekly prepaid (4 cuts)', 'Biweekly prepaid (2 cuts)'];
+for (const [size, totals] of Object.entries({Small: [45, 50, 50, 160, 90], Medium: [55, 65, 65, 200, 120], Large: [70, 80, 80, 260, 150]})) {
+  test(size + ' starting prices match the published schedule', () => {
+    schedules.forEach((schedule, index) => {
+      const price = '$' + totals[index] + (size === 'Large' ? '+' : '');
+      assert.ok(estimate(schedule, size).includes('starts at ' + price));
+    });
+  });
+}
+
+test('overgrowth applies once and out-of-area fees apply to each visit', () => {
+  assert.match(estimate('Weekly prepaid (4 cuts)', 'Small', 'Yes (starting +$35)', 'Other'), /\$235 for 4 cuts/);
+  assert.match(estimate('One-time quote', 'Medium', 'Yes (starting +$35)', 'Other'), /\$110\./);
 });
-test('monthly weekly prepay saves $20', () => {
-  assert.match(estimate('Weekly prepaid (4 cuts)'), /\$140 for 4 cuts \(\$20 savings\)/);
-});
-test('monthly biweekly prepay saves $10', () => {
-  assert.match(estimate('Biweekly prepaid (2 cuts)'), /\$70 for 2 cuts \(\$10 savings\)/);
-});
-test('overgrowth surcharge is $35 once per package', () => {
-  assert.match(estimate('Weekly prepaid (4 cuts)', 'Yes (starting +$35)'), /\$175 for 4 cuts/);
-  assert.match(estimate('Weekly', 'Yes (starting +$35)'), /First visit starts at \$75/);
-});
-test('outside-area fee is applied on each prepaid visit', () => {
-  assert.match(estimate('Biweekly prepaid (2 cuts)', 'No', 'Other'), /\$90 for 2 cuts/);
-});
-test('one-time cut is quoted separately without a prepay discount', () => {
-  const text = estimate('One-time quote');
-  assert.match(text, /quoted separately at a higher rate/);
-  assert.doesNotMatch(text, /savings|prepaid package/);
+test('missing lawn size or schedule does not display a price', () => {
+  assert.doesNotMatch(estimate('', 'Small'), /\$\d/);
+  assert.doesNotMatch(estimate('Weekly', 'Not sure'), /\$\d/);
 });

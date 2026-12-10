@@ -39,6 +39,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/rental-listing-cleanup-indianapolis",
+      "destination": "/yard-cleanup-indianapolis",
+      "permanent": true
+    },
+    {
+      "source": "/indianapolis-leaf-pickup-guide",
+      "destination": "/leaf-cleanup",
+      "permanent": true
     }
   ],
   "rewrites": [

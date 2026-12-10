@@ -93,27 +93,53 @@
   const form = estimate.closest('form');
   const {service, yard_size: size, service_plan: plan, city, overgrown_grass: grass, mowing_frequency: frequency} = form.elements;
 
+  // The visible rate cards also supply the estimator's schedule and package rates.
+  const rateCards = new Map(Array.from(document.querySelectorAll('[data-yard-rate]'),
+    ({dataset}) => [dataset.yardRate, dataset]));
+  const schedules = {
+    'Weekly': ['weekly', null],
+    'Biweekly': ['alternate', null],
+    'Weekly prepaid (4 cuts)': ['weekly', 'weeklyCuts'],
+    'Biweekly prepaid (2 cuts)': ['alternate', 'alternateCuts'],
+    'One-time quote': ['single', null],
+  };
+
   function updateEstimate() {
-    const rate = Number(size.selectedOptions[0]?.dataset.rate);
-    if (service.value !== 'Lawn Mowing' || !rate || plan.selectedIndex !== 0) {
-      estimate.textContent = '';
+    estimate.textContent = '';
+    if (service.value !== 'Lawn Mowing') return;
+    if (plan.selectedIndex !== 0) {
+      estimate.textContent = 'Economy mowing is quoted individually.';
       return;
     }
-    if (!frequency || !frequency.value || frequency.value === 'One-time quote') {
-      estimate.textContent = 'Recurring base rate: $' + rate + ' per visit. One-time cuts are quoted separately at a higher rate. Select a mowing frequency for a package estimate.';
+    const rates = rateCards.get(size.selectedOptions[0]?.dataset.size);
+    const schedule = schedules[frequency.value];
+    if (!rates || !schedule) {
+      estimate.textContent = 'Choose a lawn size and mowing schedule to see a starting estimate.';
       return;
     }
-    const visit = rate + (city.value.startsWith('Other') ? 10 : 0);
+
+    const [rate, packageSize] = schedule;
+    const count = packageSize ? Number(rates[packageSize]) : 1;
+    const discount = packageSize ? Number(rates.prepayDiscount) : 0;
+    const travel = city.value.startsWith('Other') ? 10 : 0;
     const overgrowth = grass.value.startsWith('Yes') ? 35 : 0;
-    const count = frequency.value.startsWith('Weekly prepaid') ? 4 : frequency.value.startsWith('Biweekly prepaid') ? 2 : 0;
-    const total = count ? (visit - 5) * count + overgrowth : visit + overgrowth;
-    estimate.textContent = count
-      ? 'Estimated prepaid package: $' + total + ' for ' + count + ' cuts ($' + count * 5 + ' savings).'
-      : 'Estimated recurring rate: $' + visit + ' per visit.' + (overgrowth ? ' First visit starts at $' + total + '.' : '');
-    estimate.textContent += (overgrowth ? ' Includes the starting $35 overgrowth surcharge; photos may increase the quote.' : '') +
-      (!city.value ? ' Outside the service area, add $10 per visit.' : '') +
-      (grass.value === 'Not sure' ? ' Overgrowth may add $35 or more on the first visit.' : '') +
-      ' This is an estimate, not a confirmed booking.';
+    const perVisit = Number(rates[rate]) + travel - discount;
+    const total = perVisit * count + overgrowth;
+    const suffix = rates.yardRate === 'Large' ? '+' : '';
+
+    estimate.textContent = packageSize
+      ? 'Estimated prepaid package starts at $' + total + suffix + ' for ' + count + ' cuts ($' + discount * count + ' savings).'
+      : 'Estimated ' + (rate === 'single' ? 'one-time cut' : 'visit') + ' starts at $' + (perVisit + overgrowth) + suffix + '.';
+    if (travel) estimate.textContent += ' Includes $10 per visit if your address is serviceable.';
+    if (overgrowth) estimate.textContent += ' Includes a starting $35 overgrowth surcharge for one visit.';
+    if (grass.value === 'Not sure') estimate.textContent += ' Overgrowth may add $35 or more.';
+    estimate.textContent += ' We confirm your price before mowing.';
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  for (const [field, key] of [[service, 'service'], [city, 'city'], [frequency, 'frequency']]) {
+    const value = params.get(key);
+    if (value && Array.from(field.options).some(option => option.value === value)) field.value = value;
   }
 
   document.querySelectorAll('[data-yard], [data-economy]').forEach(link => {
