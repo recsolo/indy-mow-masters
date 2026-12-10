@@ -1,13 +1,15 @@
 name: Marketing site verification
 on:
   push:
-    branches: [master, release/goldknock-integration]
+    branches: [master]
   pull_request:
     branches: [master]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
+    name: Site regression checks
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -20,5 +22,5 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: "24"
-      - name: Verify mowing quote calculation
-        run: node --test scripts/pricing.test.cjs
+      - name: Verify pricing, quote form, client portal, and media
+        run: node scripts/verify-release.cjs

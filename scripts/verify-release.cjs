@@ -1,0 +1,84 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const pages = [
+  'index.html',
+  'leaf-cleanup.html',
+  'house-of-the-month.html',
+  'gutter-cleaning.html',
+  'mulch-installation-indianapolis.html',
+  'lawn-mowing-brownsburg.html',
+  'lawn-care-indianapolis-in.html',
+  'spring-cleanup.html',
+  'lawn-mowing-indianapolis.html',
+  'one-time-lawn-mowing-indianapolis.html',
+  'overgrown-lawn-mowing-indianapolis.html',
+  'lawn-mowing-avon.html',
+  'lawn-mowing-plainfield.html',
+  'lawn-mowing-speedway.html',
+  'yard-cleanup-indianapolis.html',
+  'weed-pulling-indianapolis.html',
+  'drainage-cleanup-indianapolis.html',
+  'lawn-care-tips-indianapolis-in.html',
+  'best-grass-height-indianapolis-in.html',
+  'weed-control-tips-indianapolis-in.html',
+  'lawn-care-products.html',
+  'reviews.html',
+  'subcontractors-2027.html',
+  'goldknock-coming-soon.html',
+];
+
+if (process.env.VERCEL_ENV === 'production') {
+  assert.equal(process.env.VERCEL_GIT_COMMIT_REF, 'master', 'Only a Git deployment from master can go to production');
+}
+
+const homepage = read('index.html');
+assert.match(homepage, /href="\/account\.html"/, 'Homepage links to client sign-in');
+assert.match(homepage, /id="mowing-estimate"/, 'Homepage includes the quote estimator');
+assert.match(homepage, /data-service-quote-form/, 'Homepage includes the quote form');
+assert.match(read('leaf-cleanup.html'), /Mow-over from \$59 · Bag &amp; leave from \$119 · Full haul-away from \$189/);
+assert.match(read('mulch-installation-indianapolis.html'), /Mulch is quoted by/);
+const accountPage = read('account.html');
+assert.match(accountPage, /<form method="post" id="auth-form"/);
+assert.match(accountPage, /<form method="post" id="verify-form"/);
+assert.match(accountPage, /id="forgot"/);
+assert.match(accountPage, /src="\/account\.js"/);
+for (const file of ['account.js', 'account.css', 'api/account.js', 'api/payment-methods.js', 'lib/accounts.js', 'site-media.js', 'site-media.css']) {
+  assert.ok(fs.statSync(path.join(root, file)).size > 0, `${file} is present`);
+}
+
+function verifyAsset(asset, page) {
+  const filename = path.join(root, asset);
+  const fd = fs.openSync(filename, 'r');
+  try {
+    const header = Buffer.alloc(64);
+    const length = fs.readSync(fd, header, 0, header.length, 0);
+    assert.ok(length > 0, `${page}: ${asset} is empty`);
+    assert.doesNotMatch(header.toString('ascii'), /^version https:\/\/git-lfs\.github\.com/, `${page}: ${asset} is only a Git LFS pointer`);
+    if (asset.endsWith('.mp4')) assert.equal(header.toString('ascii', 4, 8), 'ftyp', `${page}: ${asset} is an MP4`);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+const music = read('site-media.js').match(/new Audio\("\/([^"?]+)(?:\?[^"]*)?"\)/);
+assert.equal(music?.[1], 'rook/site-theme.mp3', 'Site music points to the Rook soundtrack');
+verifyAsset(music[1], 'site-media.js');
+verifyAsset('rook/rook-portrait.webp', 'site-media.js');
+for (const page of pages) {
+  const html = read(page);
+  assert.match(html, /src="\/site-media\.js"/, `${page}: site music is connected`);
+  assert.match(html, /href="\/site-media\.css"/, `${page}: media styles are connected`);
+  const video = html.match(/<section class="rook-promo"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(video, `${page}: Rook video is present`);
+  const media = [...video.matchAll(/(?:src|poster)="\/([^"?]+)(?:\?[^"]*)?"/g)].map(match => match[1]);
+  assert.ok(media.some(asset => asset.endsWith('.mp4')), `${page}: video source is present`);
+  media.forEach(asset => verifyAsset(asset, page));
+}
+
+execFileSync(process.execPath, ['--test', 'scripts/pricing.test.cjs'], {cwd: root, stdio: 'inherit'});
+console.log('Checked release branch, client sign-in, approved pricing, quote form, and Rook media.');
