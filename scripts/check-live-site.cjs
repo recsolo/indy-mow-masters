@@ -10,7 +10,21 @@ async function check(route, expectedStatus = 200, method = 'GET') {
   return response;
 }
 
+async function waitForRelease(commit) {
+  if (!commit) return;
+  assert.match(commit, /^[a-f0-9]{40}$/);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const url = new URL('/site-version.txt', origin);
+    url.searchParams.set('release', commit + '-' + attempt);
+    const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(5000)}).catch(() => null);
+    if (response?.ok && (await response.text()).trim() === commit) return;
+    if (attempt < 19) await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+  throw new Error('The expected commit did not reach the production domain');
+}
+
 async function main() {
+  await waitForRelease(process.env.SITE_EXPECTED_SHA);
   const homepage = await (await check('/')).text();
   assert.match(homepage, /href="\/account\.html"/);
   assert.match(homepage, /id="mowing-estimate"/);

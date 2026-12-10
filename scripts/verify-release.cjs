@@ -86,6 +86,9 @@ console.log('Checked release branch, client sign-in, approved pricing, quote for
 if (process.argv.includes('--stage-public')) {
   const output = path.join(root, 'public');
   fs.mkdirSync(output, {recursive: true});
+  if (process.env.VERCEL_GIT_COMMIT_SHA) {
+    fs.writeFileSync(path.join(output, 'site-version.txt'), process.env.VERCEL_GIT_COMMIT_SHA + '\n');
+  }
   for (const file of fs.readdirSync(root, {withFileTypes: true})) {
     if (!file.isFile() || !/\.(?:html|css|js|svg|png|webp|mp4|vcf|txt|xml)$/i.test(file.name)) continue;
     fs.copyFileSync(path.join(root, file.name), path.join(output, file.name));
