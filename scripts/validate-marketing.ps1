@@ -386,8 +386,19 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'indy-mow-masters.vcf'))) {
   $failures.Add('Missing contact file: indy-mow-masters.vcf')
 }
 
-if ($vercel -like "*'unsafe-inline'*") {
-  $failures.Add("vercel.json CSP should not include 'unsafe-inline'")
+# The client portal's existing Square card form needs inline styles.
+# Keep the exception limited to style directives on that exact route.
+foreach ($route in ($vercel | ConvertFrom-Json).headers) {
+  foreach ($header in $route.headers) {
+    if ($header.key -ne 'Content-Security-Policy') { continue }
+    foreach ($directive in ($header.value -split ';')) {
+      $directive = $directive.Trim()
+      if ($directive -notlike "*'unsafe-inline'*") { continue }
+      if ($route.source -ne '/account.html' -or $directive -notmatch '^style-src(?:-attr)?\s') {
+        $failures.Add("vercel.json CSP allows unexpected inline content on $($route.source): $directive")
+      }
+    }
+  }
 }
 
 # The retired leaf page must 301 to the consolidated /leaf-cleanup URL so the
@@ -453,7 +464,7 @@ if (Test-Path -LiteralPath $leafPath) {
   }
 
   # Full tier matrix: every published price must be present.
-  foreach ($price in @('>$40<', '>$60<', '>$80<', '>$99<', '>$149<', '>$199<', '>$169<', '>$249<', '>$349<')) {
+  foreach ($price in @('>$59<', '>$69<', '>$89<', '>$119<', '>$159<', '>$219<', '>$189<', '>$269<', '>$349<')) {
     if ($leaf -notlike "*$price*") {
       $failures.Add("leaf-cleanup.html missing tier price $price")
     }
