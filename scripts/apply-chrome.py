@@ -54,7 +54,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
         <img src="/logo-128.png" alt="Indy Mow Masters" width="128" height="128" loading="lazy" decoding="async" />
         <p>Owner-operated lawn care, gutter cleaning and landscape work for Indianapolis and the west side. Flat rates, no contracts.</p>
         <a class="lx-footer__tel" href="tel:3175142861">(317) 514-2861</a>
-        <p>Call or text &middot; Mon&ndash;Sat 8am&ndash;6pm<br>Licensed &amp; insured &middot; Locally owned</p>
+        <p>Call or text &middot; Open 24 hours daily<br>Licensed &amp; insured &middot; Locally owned</p>
       </div>
       <div>
         <h2>Services</h2>
@@ -64,6 +64,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
           <li><a href="/mulch-installation-indianapolis">Mulch Installation</a></li>
           <li><a href="/leaf-cleanup">Leaf Cleanup</a></li>
           <li><a href="/yard-cleanup-indianapolis">Yard Cleanup</a></li>
+          <li><a href="/rental-listing-cleanup-indianapolis">Rental &amp; Listing Cleanup</a></li>
           <li><a href="/weed-pulling-indianapolis">Weed Pulling</a></li>
           <li><a href="/drainage-cleanup-indianapolis">Drainage Cleanup</a></li>
           <li><a href="/overgrown-lawn-mowing-indianapolis">Overgrown Lawn Mowing</a></li>

@@ -2,6 +2,12 @@
   "buildCommand": "node scripts/verify-release.cjs --stage-public",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "indymowmasters.com" }],
+      "destination": "https://www.indymowmasters.com/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/leaf-cleanup-indianapolis",
       "destination": "/leaf-cleanup",
       "permanent": true
@@ -42,9 +48,9 @@
       "permanent": true
     },
     {
-      "source": "/rental-listing-cleanup-indianapolis",
-      "destination": "/yard-cleanup-indianapolis",
-      "permanent": true
+      "source": "/:page(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|spring-cleanup|subcontractors-2027|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "destination": "/:page",
+      "statusCode": 301
     },
     {
       "source": "/indianapolis-leaf-pickup-guide",
@@ -58,6 +64,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/rental-listing-cleanup-indianapolis",
+      "destination": "/rental-listing-cleanup-indianapolis.html"
+    },
     {
       "source": "/card",
       "destination": "/card.html"

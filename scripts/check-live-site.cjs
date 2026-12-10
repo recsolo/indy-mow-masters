@@ -40,6 +40,17 @@ async function main() {
   const leaf = await (await check('/leaf-cleanup')).text();
   for (const price of ['$59', '$119', '$189']) assert.ok(leaf.includes(price), `Leaf cleanup shows ${price}`);
 
+  const rental = await (await check('/rental-listing-cleanup-indianapolis')).text();
+  assert.match(rental, /data-service-quote-form/);
+  assert.match(rental, /rel="canonical" href="https:\/\/www\.indymowmasters\.com\/rental-listing-cleanup-indianapolis"/);
+  assert.match(await (await check('/ads.txt')).text(), /^google\.com, pub-5762126146085725, DIRECT, f08c47fec0942fa0$/m);
+  const apex = await fetch('https://indymowmasters.com/lawn-mowing-indianapolis?source=smoke', {redirect:'manual', signal:AbortSignal.timeout(15000)});
+  assert.equal(apex.status, 301, 'Apex redirects to the canonical www host');
+  assert.equal(apex.headers.get('location'), origin + '/lawn-mowing-indianapolis?source=smoke');
+  const legacy = await fetch(origin + '/lawn-mowing-indianapolis.html', {redirect:'manual', signal:AbortSignal.timeout(15000)});
+  assert.equal(legacy.status, 301, 'Legacy HTML URL redirects');
+  assert.equal(new URL(legacy.headers.get('location'), origin).href, origin + '/lawn-mowing-indianapolis');
+
   for (const [asset, type] of [['/rook-welcome.mp4', /^video\/mp4\b/], ['/rook/site-theme.mp3', /^audio\/mpeg\b/]]) {
     const media = await check(asset, 200, 'HEAD');
     assert.match(media.headers.get('content-type') || '', type, asset);

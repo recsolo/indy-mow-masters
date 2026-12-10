@@ -21,6 +21,7 @@ const pages = [
   'lawn-mowing-plainfield.html',
   'lawn-mowing-speedway.html',
   'yard-cleanup-indianapolis.html',
+  'rental-listing-cleanup-indianapolis.html',
   'weed-pulling-indianapolis.html',
   'drainage-cleanup-indianapolis.html',
   'lawn-care-tips-indianapolis-in.html',
@@ -42,6 +43,9 @@ assert.match(homepage, /id="mowing-estimate"/, 'Homepage includes the quote esti
 assert.match(homepage, /data-service-quote-form/, 'Homepage includes the quote form');
 assert.match(read('leaf-cleanup.html'), /Mow-over from \$59 · Bag &amp; leave from \$119 · Full haul-away from \$189/);
 assert.match(read('mulch-installation-indianapolis.html'), /Mulch is quoted by/);
+assert.match(read('ads.txt'), /^google\.com, pub-5762126146085725, DIRECT, f08c47fec0942fa0$/m, 'AdSense verification record is retained');
+assert.match(read('sitemap.xml'), /https:\/\/www\.indymowmasters\.com\/rental-listing-cleanup-indianapolis/);
+assert.match(read('rental-listing-cleanup-indianapolis.html'), /data-service-quote-form/);
 const accountPage = read('account.html');
 assert.match(accountPage, /<form method="post" id="auth-form"/);
 assert.match(accountPage, /<form method="post" id="verify-form"/);
