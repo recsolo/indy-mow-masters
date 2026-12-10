@@ -82,3 +82,13 @@ for (const page of pages) {
 
 execFileSync(process.execPath, ['--test', 'scripts/pricing.test.cjs'], {cwd: root, stdio: 'inherit'});
 console.log('Checked release branch, client sign-in, approved pricing, quote form, and Rook media.');
+
+if (process.argv.includes('--stage-public')) {
+  const output = path.join(root, 'public');
+  fs.mkdirSync(output, {recursive: true});
+  for (const file of fs.readdirSync(root, {withFileTypes: true})) {
+    if (!file.isFile() || !/\.(?:html|css|js|svg|png|webp|mp4|vcf|txt|xml)$/i.test(file.name)) continue;
+    fs.copyFileSync(path.join(root, file.name), path.join(output, file.name));
+  }
+  fs.cpSync(path.join(root, 'rook'), path.join(output, 'rook'), {recursive: true});
+}

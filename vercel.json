@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/verify-release.cjs",
+  "buildCommand": "node scripts/verify-release.cjs --stage-public",
   "redirects": [
     {
       "source": "/leaf-cleanup-indianapolis",
