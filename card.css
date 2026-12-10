@@ -1,0 +1,15 @@
+/* /card — the page behind the printed NFC / QR business card.
+   One phone screen, big thumb targets. Buttons and colours come from luxe.css. */
+body.bc{min-height:100vh;min-height:100svh;display:grid;place-items:center;color:var(--lx-on-dark);
+  background:linear-gradient(180deg,#042c20e6,#03241aed 60%,#02180ff7),url('/garden-border.webp') center/cover fixed,#032d24}
+.bc-main{width:min(420px,100%);padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.bc h1{margin:0 0 26px;line-height:0}
+.bc-logo{display:block;width:clamp(150px,29svh,236px);height:auto;margin:0 auto;border-radius:26px;box-shadow:0 0 0 1px var(--lx-hair),0 14px 34px rgba(0,0,0,.5)}
+.bc-actions{display:grid;gap:13px}
+.bc-actions .lx-btn{min-height:58px;padding:16px 20px;border-radius:10px;font-size:17px}
+.bc-actions .lx-btn svg{width:20px;height:20px;flex:0 0 auto}
+.bc-services{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;margin:20px 0 4px}
+.bc-services a{padding:10px 8px;color:var(--lx-on-dark);font:600 14px/1.4 var(--lx-sans);text-decoration:underline;text-decoration-color:var(--lx-gold);text-underline-offset:4px}
+.bc-foot{margin:0;color:var(--lx-on-dark-muted);font:500 14px/1.6 var(--lx-sans)}
+.bc-foot a{display:inline-block;padding:8px 0;color:#fff8e8;text-underline-offset:4px}
+.bc a:focus-visible{outline:3px solid var(--lx-gold-hi);outline-offset:3px}

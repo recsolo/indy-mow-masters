@@ -375,6 +375,17 @@ foreach ($page in $formPages) {
   }
 }
 
+# /card is printed as a QR code and written to NFC tags on physical business
+# cards, so the address can never go away or lose its contact buttons.
+Test-Contains -Html $vercel -Needle '"source": "/card"' -Context 'vercel.json (printed business card)'
+$cardPage = Get-Content -Raw -LiteralPath (Join-Path $root 'card.html')
+foreach ($required in @('tel:3175142861', 'sms:+13175142861', '/#contact', '/indy-mow-masters.vcf')) {
+  Test-Contains -Html $cardPage -Needle $required -Context 'card.html'
+}
+if (-not (Test-Path -LiteralPath (Join-Path $root 'indy-mow-masters.vcf'))) {
+  $failures.Add('Missing contact file: indy-mow-masters.vcf')
+}
+
 if ($vercel -like "*'unsafe-inline'*") {
   $failures.Add("vercel.json CSP should not include 'unsafe-inline'")
 }

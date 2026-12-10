@@ -43,6 +43,10 @@
   ],
   "rewrites": [
     {
+      "source": "/card",
+      "destination": "/card.html"
+    },
+    {
       "source": "/subcontractors-2027",
       "destination": "/subcontractors-2027.html"
     },
@@ -174,6 +178,15 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; script-src-attr 'none'; connect-src 'self' https://formspree.io; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/indy-mow-masters.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
         }
       ]
     },
