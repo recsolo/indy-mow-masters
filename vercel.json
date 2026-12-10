@@ -49,6 +49,11 @@
       "source": "/indianapolis-leaf-pickup-guide",
       "destination": "/leaf-cleanup",
       "permanent": true
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -167,7 +172,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!account\\.html$).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -188,6 +193,31 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; script-src-attr 'none'; connect-src 'self' https://formspree.io; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/account.html",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://web.squarecdn.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://web.squarecdn.com; script-src-attr 'none'; connect-src 'self' https://web.squarecdn.com https://pci-connect.squareup.com https://o160250.ingest.sentry.io https://formspree.io; frame-src https://web.squarecdn.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
         }
       ]
     },
