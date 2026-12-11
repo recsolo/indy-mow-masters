@@ -56,6 +56,11 @@ async function main() {
   assert.match(rental, /data-service-quote-form/);
   assert.match(rental, /rel="canonical" href="https:\/\/www\.indymowmasters\.com\/rental-listing-cleanup-indianapolis"/);
   assert.match(await (await check('/ads.txt')).text(), /^google\.com, pub-5762126146085725, DIRECT, f08c47fec0942fa0$/m);
+  for (const route of ['/', '/?source=smoke']) {
+    const apexHome = await fetch('https://indymowmasters.com' + route, {redirect:'manual', signal:AbortSignal.timeout(15000)});
+    assert.equal(apexHome.status, 301, 'Apex homepage redirects to the canonical www host');
+    assert.equal(apexHome.headers.get('location'), origin + route);
+  }
   const apex = await fetch('https://indymowmasters.com/lawn-mowing-indianapolis?source=smoke', {redirect:'manual', signal:AbortSignal.timeout(15000)});
   assert.equal(apex.status, 301, 'Apex redirects to the canonical www host');
   assert.equal(apex.headers.get('location'), origin + '/lawn-mowing-indianapolis?source=smoke');
