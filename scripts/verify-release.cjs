@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 
 const root = path.join(__dirname, '..');
@@ -75,6 +76,9 @@ verifyAsset(music[1], 'site-media.js');
 verifyAsset('rook/rook-portrait.webp', 'site-media.js');
 for (const page of pages) {
   const html = read(page);
+  if (page !== 'goldknock-coming-soon.html') {
+    assert.match(html, /<link\b[^>]*\bhref="\/luxe\.css(?:\?[^"\s]*)?"[^>]*>/, `${page}: main stylesheet is connected`);
+  }
   assert.match(html, /src="\/site-media\.js"/, `${page}: site music is connected`);
   assert.match(html, /href="\/site-media\.css"/, `${page}: media styles are connected`);
   const video = html.match(/<section class="rook-promo"[\s\S]*?<\/section>/)?.[0];
@@ -90,11 +94,26 @@ console.log('Checked release branch, client sign-in, approved pricing, quote for
 if (process.argv.includes('--stage-public')) {
   const output = path.join(root, 'public');
   fs.mkdirSync(output, {recursive: true});
+  const stylesheetVersions = Object.fromEntries(['luxe.css', 'site-media.css'].map(file => [
+    file, createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12),
+  ]));
   if (process.env.VERCEL_GIT_COMMIT_SHA) {
     fs.writeFileSync(path.join(output, 'site-version.txt'), process.env.VERCEL_GIT_COMMIT_SHA + '\n');
   }
   for (const file of fs.readdirSync(root, {withFileTypes: true})) {
     if (!file.isFile() || !/\.(?:html|css|js|svg|png|webp|mp4|vcf|txt|xml)$/i.test(file.name)) continue;
+    if (file.name.endsWith('.html')) {
+      const html = read(file.name).replace(/(<link\b[^>]*\bhref="\/)(luxe\.css|site-media\.css)(?:\?[^"\s]*)?(")/g,
+        (_, start, asset, end) => `${start}${asset}?v=${stylesheetVersions[asset]}${end}`);
+      if (pages.includes(file.name)) {
+        for (const [asset, version] of Object.entries(stylesheetVersions)) {
+          if (file.name === 'goldknock-coming-soon.html' && asset === 'luxe.css') continue;
+          assert.ok(html.includes(`href="/${asset}?v=${version}"`), `${file.name}: ${asset} is versioned`);
+        }
+      }
+      fs.writeFileSync(path.join(output, file.name), html);
+      continue;
+    }
     fs.copyFileSync(path.join(root, file.name), path.join(output, file.name));
   }
   fs.cpSync(path.join(root, 'rook'), path.join(output, 'rook'), {recursive: true});
