@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 
 const origin = 'https://www.indymowmasters.com';
 
@@ -26,6 +27,17 @@ async function waitForRelease(commit) {
 async function main() {
   await waitForRelease(process.env.SITE_EXPECTED_SHA);
   const homepage = await (await check('/')).text();
+  const gutter = await (await check('/gutter-cleaning')).text();
+  for (const file of ['luxe.css', 'site-media.css']) {
+    const links = [...homepage.matchAll(/<link\b[^>]*\bhref="(\/[^"]+)"[^>]*>/g)].map(match => match[1]);
+    const asset = links.find(href => href.startsWith(`/${file}?v=`));
+    assert.ok(asset, `Homepage links to a versioned ${file}`);
+    assert.ok(gutter.includes(`href="${asset}"`), `Gutter page uses the same ${file}`);
+    const stylesheet = await check(asset);
+    assert.match(stylesheet.headers.get('content-type') || '', /^text\/css\b/, `${asset}: CSS MIME type`);
+    const hash = createHash('sha256').update(Buffer.from(await stylesheet.arrayBuffer())).digest('hex').slice(0, 12);
+    assert.equal(asset, `/${file}?v=${hash}`, `${file}: public CSS matches its URL fingerprint`);
+  }
   assert.match(homepage, /href="\/account\.html"/);
   assert.match(homepage, /id="mowing-estimate"/);
   assert.match(homepage, /data-weekly="45"/);
@@ -55,7 +67,7 @@ async function main() {
     const media = await check(asset, 200, 'HEAD');
     assert.match(media.headers.get('content-type') || '', type, asset);
   }
-  console.log('Live pricing, quotes, signed-out portal, video, and music checks passed.');
+  console.log('Live stylesheets, pricing, quotes, signed-out portal, video, and music checks passed.');
 }
 
 main().catch(error => {
