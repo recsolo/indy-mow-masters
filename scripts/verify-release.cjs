@@ -63,6 +63,7 @@ for (const [, url] of routes) {
 console.log('Checked ' + routes.length + ' sitemap pages.');
 
 const homepage = read('index.html');
+assert.match(homepage, /<section class="estate-hero"[^>]*>[\s\S]*?<\/section>\s*<section class="rook-promo"[^>]*>[\s\S]*?<source src="\/rook-welcome\.mp4/, 'Keep Rook visible directly below the homepage hero');
 assert.match(homepage, /href="\/account\.html"/, 'Homepage links to client sign-in');
 assert.match(homepage, /id="mowing-estimate"/, 'Homepage includes the quote estimator');
 assert.match(homepage, /data-service-quote-form/, 'Homepage includes the quote form');
