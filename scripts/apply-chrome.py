@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"goldknock-coming-soon.html", "thank-you.html"}
 
 HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
-<div class="lx-topbar promo-banner"><strong>Gutter cleaning from $99</strong> &mdash; one-story homes, cleared and flush-tested. Booking now before the freeze. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
+<div class="lx-topbar promo-banner"><a href="/gutter-cleaning">One-story gutter cleaning from $99 &rarr;</a></div>
 <header class="lx-header">
   <div class="lx-wrap lx-header__in">
     <a class="lx-logo" href="/" aria-label="Indy Mow Masters home">
@@ -31,9 +31,13 @@ HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
       <a href="/mulch-installation-indianapolis">Mulching</a>
       <a href="/leaf-cleanup">Leaf Cleanup</a>
       <a href="/lawn-care-indianapolis-in">Services</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#areas">Areas</a>
       <a href="/lawn-care-tips-indianapolis-in">Tips</a>
       <a href="/lawn-care-products">Products</a>
       <a href="/spring-cleanup" class="lx-nav__pill">Spring 2027 List</a>
+      <a href="/account.html">Client sign in</a>
     </nav>
     <div class="lx-header__side">
       <a class="lx-phone" href="tel:3175142861" aria-label="Call Indy Mow Masters at 317-514-2861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>(317) 514-2861</a>
@@ -45,6 +49,7 @@ HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
 FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-label="Quick contact options">
   <a href="tel:3175142861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>Call</a>
   <a href="sms:3175142861"><svg aria-hidden="true"><use href="/icons.svg#message"/></svg>Text</a>
+  <a href="/account.html">Sign in</a>
   <a href="{QUOTE}">Free Quote</a>
 </div>
 <footer class="lx-footer">
@@ -87,6 +92,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
       <div>
         <h2>Resources</h2>
         <ul>
+          <li><a href="/account.html">Client &amp; owner sign in</a></li>
           <li><a href="/spring-cleanup">2027 Spring Cleanup Sign-Up</a></li>
           <li><a href="/lawn-care-indianapolis-in">All Lawn Care Services</a></li>
           <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
@@ -124,6 +130,8 @@ def main() -> int:
             quote = "#contact"
         elif 'id="quoteForm"' in html:
             quote = "#quoteForm"
+        elif 'id="quote"' in html:
+            quote = "#quote"
         else:
             quote = "/#contact"
         try:

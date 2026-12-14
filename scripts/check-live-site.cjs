@@ -42,7 +42,13 @@ async function main() {
   assert.match(homepage, /id="mowing-estimate"/);
   assert.match(homepage, /data-weekly="45"/);
   assert.match(homepage, /\/rook-welcome\.mp4/);
-  assert.match(homepage, /src="\/site-media\.js"/);
+  for (const file of ['luxe.js', 'site-media.js']) {
+    const asset = [...homepage.matchAll(/src="(\/[^"]+)"/g)].map(m => m[1]).find(src => src.startsWith('/' + file + '?v='));
+    assert.ok(asset, file + ' is versioned');
+    const script = await check(asset);
+    const hash = createHash('sha256').update(Buffer.from(await script.arrayBuffer())).digest('hex').slice(0, 12);
+    assert.equal(asset, '/' + file + '?v=' + hash);
+  }
   const portal = await (await check('/account.html')).text();
   assert.match(portal, /id="auth-form"/);
   const account = await check('/api/account', 401);

@@ -231,10 +231,10 @@ $seoPagePath = Join-Path $root 'lawn-care-indianapolis-in.html'
 if (Test-Path -LiteralPath $seoPagePath) {
   $seoPage = Get-Content -Raw -LiteralPath $seoPagePath
   foreach ($required in @(
-    '<title>Professional Lawn Care Services in Indianapolis, IN | Indy Mow Masters</title>',
-    '<meta name="description" content="Indy Mow Masters provides professional lawn care, mowing, trimming, edging, and yard maintenance services in Indianapolis, IN. Schedule reliable lawn service today."',
+    '<title>Residential Lawn Care Services in Indianapolis | Indy Mow Masters</title>',
+    '<meta name="description" content="Compare residential lawn care services in Indianapolis. Plan weekly mowing, bed edging, mulch installation and seasonal yard cleanup with one local crew."',
     '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-indianapolis-in" />',
-    'Professional Lawn Care Services for a Healthy, Green Yard',
+    'Residential lawn care services in Indianapolis',
     'Schedule Lawn Care Service',
     'Get a Free Estimate',
     'BreadcrumbList',

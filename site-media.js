@@ -23,7 +23,7 @@
   const music = new Audio("/rook/site-theme.mp3?v=c8a8e298");
   music.loop = true;
   music.preload = "none";
-  let enabled = read(preferenceKey) !== "off";
+  let enabled = read(preferenceKey) === "on";
   let playbackAttempt = 0;
   const button = document.createElement("button");
   button.type = "button";
@@ -36,7 +36,7 @@
   portrait.decoding = "async";
   const label = document.createElement("span");
   button.append(portrait, label);
-  document.body.append(button);
+  (document.querySelector(".lx-footer__brand, footer") || document.body).append(button);
 
   function updateButton() {
     const playing = !music.paused;
@@ -120,7 +120,7 @@
   window.addEventListener("pagehide", pauseMusic);
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;
-    enabled = read(preferenceKey) !== "off";
+    enabled = read(preferenceKey) === "on";
     const position = Number(read(positionKey));
     if (Number.isFinite(music.duration) && music.duration > 0) {
       music.currentTime = position % music.duration;

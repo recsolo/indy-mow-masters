@@ -646,7 +646,7 @@ a.lx-card{display:block;text-decoration:none;color:inherit}
 .lx-price__tag {background:var(--imm-red-face);color:white;box-shadow:0 3px var(--imm-red-edge)}
 .lx-eyebrow::before,.eyebrow::before {height:3px;background:var(--imm-red)}
 .lx-card,.hero-card,.card,.lx-form {border-radius:10px}
-main .hero,.lx-hero,section#main:has(h1),#contact.lx-sec {
+main .hero,.lx-hero,section#main:has(h1),#quote-section.lx-sec {
   background:linear-gradient(95deg,#042c20f5,#032d24d9 55%,#06251ace),url('/garden-border.webp') center/cover;
 }
 .estate-hero {position:relative;isolation:isolate;overflow:hidden;background:#082b1e;color:#fff7e6}
@@ -716,3 +716,92 @@ main .hero,.lx-hero,section#main:has(h1),#contact.lx-sec {
 .mowing-rate small { display: block; font-weight: 400; }
 .mowing-terms { max-width: 74ch; margin: 2rem auto 0; }
 .mowing-terms p { margin: .7rem 0; }
+
+/* Keep primary actions in one row, with the full directory in the mobile menu. */
+@media(min-width:1161px){
+  .lx-nav a:is([href="/mulch-installation-indianapolis"],[href="/leaf-cleanup"],[href="/lawn-care-tips-indianapolis-in"],[href="/lawn-care-products"],[href="/spring-cleanup"],[href="/subcontractors-2027"]){display:none}
+  .lx-nav{flex-wrap:wrap;justify-content:center}
+  .lx-header__side,.lx-logo{flex-shrink:0}
+}
+@media(max-width:1160px){
+  .lx-nav{max-height:calc(100dvh - 190px);overscroll-behavior:contain}
+  .lx-nav a[href="/account.html"]{order:-1}
+}
+@media(max-width:760px){
+  .lx-sticky{grid-template-columns:1fr 1fr 1fr 1.45fr;gap:5px;padding-inline:8px}
+  .lx-sticky a{font-size:clamp(12px,3.5vw,14px);gap:4px}
+  .lx-field :is(input,select,textarea){scroll-margin-block:100px}
+}
+@media(max-width:360px){
+  .lx-sticky a svg{display:none}
+  .lx-header__in,.lx-header__side{gap:7px}
+  .lx-phone{font-size:13px;padding-inline:8px}
+  .estate-actions{flex-wrap:wrap;gap:14px;font-size:14px}
+  .estate-actions .lx-btn{padding-inline:12px}
+}
+.home .lx-sec{padding-block:clamp(36px,4.5vw,68px)}
+.home .lx-head{margin-bottom:24px}
+.home .lx-sec h2{font-size:clamp(30px,3.2vw,46px)}
+.home .lx-review{margin:0;padding:22px;gap:10px}
+.home .lx-review blockquote{margin:0;font-size:17px}
+.home .lx-review figcaption{margin-top:auto}
+.home #services .lx-card{padding-block:18px}
+.home #services .lx-card__meta{margin-top:6px}
+.home #areas .lx-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.home #areas .lx-tile{padding:16px}
+.more-links{padding-bottom:42px}
+.more-care{border-top:1px solid #c6b88d;color:#123c2f}
+.more-care summary{cursor:pointer;font:700 16px/1.5 var(--lx-sans);padding:18px 0}
+.more-care[open]{padding-bottom:16px}
+#pricing .more-care{margin-top:24px}
+#contact .more-care summary{font-size:14px;padding-block:12px}
+#contact .more-care .lx-form__row{margin-bottom:16px}
+#contact .lx-hint,#contact #service-help,#contact .lx-form__sub,#contact.lx-form>p{color:#42564e;font-size:14px}
+#service-help:empty{display:none}
+#job-details:not([hidden]),#mowing-fields:not([hidden]){display:grid;gap:12px;min-width:0}
+.lx-field select,.lx-form,.lx-form__row,.lx-field input{min-width:0;max-width:100%}
+@media(max-width:980px){
+  .home #areas .lx-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home #areas .lx-tile{padding:12px}
+  .home #areas .lx-tile strong{font-size:16px}
+  .home #areas .lx-tile span{font-size:12px}
+  .home #quote-section .lx-split{grid-template-columns:1fr}
+  .home #quote-section .lx-split>div:first-child{display:none}
+}
+@media(max-width:680px){
+  .home #services .lx-card{padding:14px 0 14px 50px}
+  .home #services .lx-card__icon{width:36px;height:36px;top:14px}
+  .home #services .lx-card__meta{flex-wrap:wrap;gap:4px 9px}
+  .home #services .lx-card__meta b{font-size:15px}
+  .home #services .lx-card p{font-size:14px}
+  .home #reviews .lx-grid,.home .mowing-rates{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px 3px 18px}
+  .home #reviews figure,.home .mowing-rate{flex:0 0 91%;scroll-snap-align:start;box-shadow:none;min-width:0;padding:18px}
+  .home .mowing-rate{font-size:14px}
+  .home .mowing-rate .lx-btn{font-size:13px}
+  .home .lx-form{padding:20px 16px}
+}
+
+.local-note{padding-block:32px;border-bottom:1px solid #c6b88d}
+.local-note h2{font:700 clamp(24px,3vw,36px)/1.2 var(--lx-serif);color:#123c2f}
+.local-note p{max-width:70ch;margin:12px 0}
+.local-note a,.review-quote,.more-links>a,.more-links details>a{color:#095338;text-decoration:underline;font-weight:700}
+.browse-cards{display:none}
+@media(max-width:680px){
+  .lx-js .browse-cards{display:flex;gap:6px;margin-bottom:8px}
+  .browse-cards button{flex:1;background:transparent;color:#063d26;border:1px solid #a3afa5;border-radius:8px;min-height:44px;font:700 14px var(--lx-sans);cursor:pointer}
+  .browse-cards button[aria-pressed=true]{background:#063d26;color:white}
+}
+
+/* Leave form headings clear of the shared sticky header on legacy pages too. */
+body:has(.lx-header) :is(#contact,#quoteForm,#quote,#nominate){scroll-margin-top:96px}
+html:has(body .lx-header){scroll-behavior:auto}
+.lx-sticky a{white-space:nowrap}
+.lx-header .lx-nav a[href="/account.html"]{color:#fff}
+.home .review-quote{display:inline-block;margin-top:12px}
+.home #reviews .lx-actions{gap:12px}
+.home #reviews .lx-actions a{font-size:15px}
+@media(max-width:680px){
+  .home #reviews figure,.home .mowing-rate{flex-basis:100%}
+  .home #reviews .lx-actions{display:grid;grid-template-columns:1fr 1fr}
+  .home #reviews .lx-actions a{font-size:13px;padding:12px 6px;white-space:normal;text-align:center}
+}

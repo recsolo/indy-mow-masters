@@ -38,6 +38,30 @@ if (process.env.VERCEL_ENV === 'production') {
   assert.equal(process.env.VERCEL_GIT_COMMIT_REF, 'master', 'Only a Git deployment from master can go to production');
 }
 
+// Verify every public search landing page, including pages outside the legacy checklist.
+const titles = new Set();
+const descriptions = new Set();
+const routes = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)];
+assert.ok(routes.length >= 25, 'Sitemap retains all published pages');
+for (const [, url] of routes) {
+  const slug = new URL(url).pathname.slice(1) || 'index';
+  const html = read(slug + '.html');
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'), slug + ': canonical');
+  assert.equal((html.match(/<h1[\s>]/gi) || []).length, 1, slug + ': one H1');
+  const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title), slug + ': unique title');
+  assert.ok(description && !descriptions.has(description), slug + ': unique description');
+  titles.add(title);
+  descriptions.add(description);
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(schemas.length, slug + ': structured data');
+  schemas.forEach(([, json]) => JSON.parse(json));
+  const bar = html.match(/<div class="lx-sticky[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(bar?.includes('href="/account.html"'), slug + ': sticky sign-in');
+}
+console.log('Checked ' + routes.length + ' sitemap pages.');
+
 const homepage = read('index.html');
 assert.match(homepage, /href="\/account\.html"/, 'Homepage links to client sign-in');
 assert.match(homepage, /id="mowing-estimate"/, 'Homepage includes the quote estimator');
@@ -94,6 +118,9 @@ console.log('Checked release branch, client sign-in, approved pricing, quote for
 if (process.argv.includes('--stage-public')) {
   const output = path.join(root, 'public');
   fs.mkdirSync(output, {recursive: true});
+  const scripts = Object.fromEntries(['luxe.js', 'site-media.js'].map(file => [
+    file, createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12),
+  ]));
   const stylesheetVersions = Object.fromEntries(['luxe.css', 'site-media.css'].map(file => [
     file, createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12),
   ]));
@@ -103,8 +130,10 @@ if (process.argv.includes('--stage-public')) {
   for (const file of fs.readdirSync(root, {withFileTypes: true})) {
     if (!file.isFile() || !/\.(?:html|css|js|svg|png|webp|mp4|vcf|txt|xml)$/i.test(file.name)) continue;
     if (file.name.endsWith('.html')) {
-      const html = read(file.name).replace(/(<link\b[^>]*\bhref="\/)(luxe\.css|site-media\.css)(?:\?[^"\s]*)?(")/g,
-        (_, start, asset, end) => `${start}${asset}?v=${stylesheetVersions[asset]}${end}`);
+      const html = read(file.name)
+        .replace(/src="\/(luxe\.js|site-media\.js)"/g, (_, file) => `src="/${file}?v=${scripts[file]}"`)
+        .replace(/(<link\b[^>]*\bhref="\/)(luxe\.css|site-media\.css)(?:\?[^"\s]*)?(")/g,
+          (_, start, asset, end) => `${start}${asset}?v=${stylesheetVersions[asset]}${end}`);
       if (pages.includes(file.name)) {
         for (const [asset, version] of Object.entries(stylesheetVersions)) {
           if (file.name === 'goldknock-coming-soon.html' && asset === 'luxe.css') continue;

@@ -29,7 +29,7 @@ function estimate(frequency, size = 'Small', grass = 'No', city = 'Indianapolis'
   }, addEventListener() {} };
   const output = { textContent: '', closest: () => form };
   vm.runInNewContext(script, {
-    document: { getElementById: () => output, querySelectorAll: selector => selector === '[data-yard-rate]' ? cards : [] },
+    document: { getElementById: id => id === 'mowing-estimate' ? output : {}, querySelectorAll: selector => selector === '[data-yard-rate]' ? cards : [] },
     window: { location: { search: '' }, addEventListener() {} },
     URLSearchParams,
   });
