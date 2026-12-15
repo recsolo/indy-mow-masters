@@ -72,6 +72,17 @@ assert.match(read('mulch-installation-indianapolis.html'), /Mulch is quoted by/)
 assert.match(read('ads.txt'), /^google\.com, pub-5762126146085725, DIRECT, f08c47fec0942fa0$/m, 'AdSense verification record is retained');
 assert.match(read('sitemap.xml'), /https:\/\/www\.indymowmasters\.com\/rental-listing-cleanup-indianapolis/);
 assert.match(read('rental-listing-cleanup-indianapolis.html'), /data-service-quote-form/);
+const snowRoute = '/snow-removal-indianapolis';
+const snow = read('snow-removal-indianapolis.html');
+assert.ok(homepage.includes('href="' + snowRoute + '"'), 'Homepage links to snow removal');
+assert.ok(routes.some(([, url]) => new URL(url).pathname === snowRoute), 'Snow removal is in the sitemap');
+assert.ok(JSON.parse(read('vercel.json')).rewrites.some(({source, destination}) =>
+  source === snowRoute && destination === snowRoute + '.html'), 'Clean snow URL routes to the page');
+for (const rate of ['$55', '$75', '$110', '+$20', '+$25', '+50%', '$95']) {
+  assert.ok(snow.includes(rate), 'Snow removal includes ' + rate);
+}
+assert.match(snow, /href="sms:\+13175142861\?body=/, 'Snow removal links to the business text number');
+assert.match(snow, /href="tel:\+13175142861"/, 'Snow removal links to the business phone');
 const accountPage = read('account.html');
 assert.match(accountPage, /<form method="post" id="auth-form"/);
 assert.match(accountPage, /<form method="post" id="verify-form"/);
