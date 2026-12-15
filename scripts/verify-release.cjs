@@ -83,6 +83,21 @@ for (const rate of ['$55', '$75', '$110', '+$20', '+$25', '+50%', '$95']) {
 }
 assert.match(snow, /href="sms:\+13175142861\?body=/, 'Snow removal links to the business text number');
 assert.match(snow, /href="tel:\+13175142861"/, 'Snow removal links to the business phone');
+const snowCitySlugs = ['indianapolis', 'speedway', 'avon', 'brownsburg', 'plainfield'];
+assert.match(snow, /id="snow-service-areas"/, 'Snow page includes a service-area section');
+assert.ok(homepage.includes('href="' + snowRoute + '#snow-service-areas"'), 'Homepage areas link to snow coverage');
+assert.ok(read('lawn-care-indianapolis-in.html').includes('href="' + snowRoute + '"'), 'Services hub links to snow removal');
+for (const city of snowCitySlugs) {
+  const route = '/lawn-mowing-' + city;
+  const cityPage = read(route.slice(1) + '.html');
+  assert.match(cityPage, /id="snow-removal"/, route + ': seasonal snow section');
+  assert.ok(cityPage.includes('href="' + snowRoute + '#snow-pricing"'), route + ': snow pricing link');
+  assert.ok(snow.includes('href="' + route + '#snow-removal"'), route + ': link back from the snow area section');
+}
+const snowCoverage = snow.split('id="snow-service-areas"')[1].split('</section>')[0];
+for (const city of ['Indianapolis', 'Speedway', 'Avon', 'Brownsburg', 'Plainfield', 'Whitestown', 'Zionsville', 'Carmel', 'Fishers', 'Meridian Hills']) {
+  assert.ok(snowCoverage.includes(city), 'Snow coverage names ' + city);
+}
 const accountPage = read('account.html');
 assert.match(accountPage, /<form method="post" id="auth-form"/);
 assert.match(accountPage, /<form method="post" id="verify-form"/);
