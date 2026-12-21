@@ -60,7 +60,8 @@ async function main() {
 
   const prices = await (await check('/lawn-care-prices-indianapolis')).text();
   for (const price of ['$45', '$59', '$119']) assert.ok(prices.includes(price), `Prices page shows ${price}`);
-  const merged = await check('/lawn-care-indianapolis-in', 308);
+  const merged = await fetch(origin + '/lawn-care-indianapolis-in', {redirect: 'manual', signal: AbortSignal.timeout(15000)});
+  assert.equal(merged.status, 308, 'Old services page redirects permanently');
   assert.equal(new URL(merged.headers.get('location'), origin).href, origin + '/', 'Old services page redirects home');
 
   const rental = await (await check('/rental-listing-cleanup-indianapolis')).text();
