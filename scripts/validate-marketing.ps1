@@ -413,7 +413,7 @@ $gutterPath = Join-Path $root 'gutter-cleaning.html'
 if (Test-Path -LiteralPath $gutterPath) {
   $gutter = Get-Content -Raw -LiteralPath $gutterPath
   foreach ($required in @(
-    '<title>Gutter Cleaning Indianapolis IN | From $99 | 1-Story Homes | Indy Mow Masters</title>',
+    '<title>Gutter Cleaning Indianapolis | From $99 | Indy Mow Masters</title>',
     '<link rel="canonical" href="https://www.indymowmasters.com/gutter-cleaning" />',
     '1-Story Homes Only',
     'promo-banner',
