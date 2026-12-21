@@ -58,7 +58,7 @@
       }
       strip.addEventListener('scroll', markSelection, {passive:true});
       window.addEventListener('resize', markSelection);
-      markSelection();
+      requestAnimationFrame(markSelection);
     });
 
     var tier = document.getElementById('tier');
