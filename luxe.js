@@ -118,7 +118,7 @@
   const estimate = document.getElementById('mowing-estimate');
   if (!estimate) return;
   const form = estimate.closest('form');
-  const {service, yard_size: size, service_plan: plan, city, overgrown_grass: grass, mowing_frequency: frequency} = form.elements;
+  const {service, yard_size: size, city, overgrown_grass: grass, mowing_frequency: frequency} = form.elements;
 
   // The visible rate cards also supply the estimator's schedule and package rates.
   const rateCards = new Map(Array.from(document.querySelectorAll('[data-yard-rate]'),
@@ -147,7 +147,7 @@
   function updateQuestions() {
     const active = service.value === 'Lawn Mowing';
     mowing.hidden = !active;
-    for (const field of [size, plan, grass, frequency]) field.disabled = !active;
+    for (const field of [size, grass, frequency]) field.disabled = !active;
     size.required = active;
     if (previous !== service.value) {
       answers.set(previous, note.value);
@@ -164,10 +164,6 @@
     updateQuestions();
     estimate.textContent = '';
     if (service.value !== 'Lawn Mowing') return;
-    if (plan.selectedIndex !== 0) {
-      estimate.textContent = 'Economy mowing is quoted individually.';
-      return;
-    }
     const rates = rateCards.get(size.selectedOptions[0]?.dataset.size);
     const schedule = schedules[frequency.value];
     if (!rates || !schedule) {
@@ -200,10 +196,9 @@
   }
 
   if (params.get('overgrown') === 'yes' && service.value === 'Lawn Mowing') grass.selectedIndex = 1;
-  document.querySelectorAll('[data-yard], [data-economy]').forEach(link => {
+  document.querySelectorAll('[data-yard]').forEach(link => {
     link.addEventListener('click', () => {
       service.value = 'Lawn Mowing';
-      plan.selectedIndex = link.hasAttribute('data-economy') ? 1 : 0;
       const choice = Array.from(size.options).find(option => option.dataset.size === link.dataset.yard);
       if (link.dataset.yard && choice) size.value = choice.value;
       updateEstimate();

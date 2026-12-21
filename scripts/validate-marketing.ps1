@@ -9,7 +9,7 @@ $locationPages = @(
 )
 
 $expectedPages = @(
-  'lawn-care-indianapolis-in.html',
+  'lawn-care-prices-indianapolis.html',
   'lawn-care-tips-indianapolis-in.html',
   'best-grass-height-indianapolis-in.html',
   'weed-control-tips-indianapolis-in.html',
@@ -84,7 +84,7 @@ foreach ($page in $expectedPages) {
     $failures.Add("$page missing phone link")
   }
 
-  foreach ($requiredNav in @('/lawn-care-indianapolis-in', '/lawn-care-tips-indianapolis-in', '/lawn-care-products', '/privacy-policy')) {
+  foreach ($requiredNav in @('/#services', '/lawn-care-tips-indianapolis-in', '/lawn-care-products', '/privacy-policy')) {
     Test-Contains -Html $html -Needle $requiredNav -Context $page
   }
 
@@ -227,31 +227,33 @@ foreach ($pageInfo in $educationPages) {
   }
 }
 
-$seoPagePath = Join-Path $root 'lawn-care-indianapolis-in.html'
-if (Test-Path -LiteralPath $seoPagePath) {
-  $seoPage = Get-Content -Raw -LiteralPath $seoPagePath
+$pricesPagePath = Join-Path $root 'lawn-care-prices-indianapolis.html'
+if (Test-Path -LiteralPath $pricesPagePath) {
+  $pricesPage = Get-Content -Raw -LiteralPath $pricesPagePath
   foreach ($required in @(
-    '<title>Residential Lawn Care Indianapolis | Indy Mow Masters</title>',
-    '<meta name="description" content="Compare residential lawn care services in Indianapolis. Plan weekly mowing, bed edging, mulch installation and seasonal yard cleanup with one local crew."',
-    '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-indianapolis-in" />',
-    'Residential lawn care services in Indianapolis',
-    'Schedule Lawn Care Service',
-    'Get a Free Estimate',
+    '<title>Indianapolis Lawn Care Prices | Indy Mow Masters</title>',
+    '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-prices-indianapolis" />',
+    'Lawn mowing and leaf cleanup prices in Indianapolis',
+    'Get a Free Quote',
     'BreadcrumbList',
     'FAQPage'
   )) {
-    Test-Contains -Html $seoPage -Needle $required -Context 'lawn-care-indianapolis-in.html'
+    Test-Contains -Html $pricesPage -Needle $required -Context 'lawn-care-prices-indianapolis.html'
   }
 
-  $h1Count = ([regex]::Matches($seoPage, '<h1[\s>]', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
+  $h1Count = ([regex]::Matches($pricesPage, '<h1[\s>]', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
   if ($h1Count -ne 1) {
-    $failures.Add("lawn-care-indianapolis-in.html should contain exactly one H1, found $h1Count")
+    $failures.Add("lawn-care-prices-indianapolis.html should contain exactly one H1, found $h1Count")
   }
+}
+
+if (Test-Path -LiteralPath (Join-Path $root 'lawn-care-indianapolis-in.html')) {
+  $failures.Add('lawn-care-indianapolis-in.html is merged into the homepage and should not return')
 }
 
 $index = Get-Content -Raw -LiteralPath (Join-Path $root 'index.html')
 foreach ($page in $expectedPages) {
-  if ($page -in @('lawn-care-indianapolis-in.html', 'lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
+  if ($page -in @('lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
     continue
   }
 
@@ -261,7 +263,7 @@ foreach ($page in $expectedPages) {
   }
 }
 
-foreach ($required in @('/lawn-care-indianapolis-in', 'Lawn Care Services in Indianapolis, IN', 'View Lawn Care Services', '>Services<')) {
+foreach ($required in @('/lawn-care-prices-indianapolis', 'Lawn Care Prices in Indianapolis', 'See Lawn Care Prices', '>Services<', 'id="services"')) {
   Test-Contains -Html $index -Needle $required -Context 'index.html'
 }
 
@@ -298,7 +300,7 @@ Test-JsonLd -Html $index -Context 'index.html'
 
 $sitemap = Get-Content -Raw -LiteralPath (Join-Path $root 'sitemap.xml')
 foreach ($page in $expectedPages) {
-  if ($page -in @('lawn-care-indianapolis-in.html', 'lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
+  if ($page -in @('lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
     continue
   }
 
@@ -311,8 +313,8 @@ foreach ($page in $expectedPages) {
   }
 }
 
-if ($sitemap -notlike '*https://www.indymowmasters.com/lawn-care-indianapolis-in*') {
-  $failures.Add('sitemap.xml missing /lawn-care-indianapolis-in')
+if ($sitemap -like '*https://www.indymowmasters.com/lawn-care-indianapolis-in<*') {
+  $failures.Add('sitemap.xml should not list the merged /lawn-care-indianapolis-in page')
 }
 
 foreach ($pageInfo in $educationPages) {
@@ -330,7 +332,7 @@ if ($sitemap -notlike '*https://www.indymowmasters.com/privacy-policy*') {
 }
 
 $vercel = Get-Content -Raw -LiteralPath (Join-Path $root 'vercel.json')
-foreach ($required in @('"source": "/lawn-care-indianapolis-in"', '"destination": "/lawn-care-indianapolis-in.html"')) {
+foreach ($required in @('"source": "/lawn-care-indianapolis-in"', '"source": "/lawn-care-prices-indianapolis"', '"destination": "/lawn-care-prices-indianapolis.html"')) {
   Test-Contains -Html $vercel -Needle $required -Context 'vercel.json'
 }
 

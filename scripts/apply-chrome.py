@@ -30,7 +30,7 @@ HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
       <a href="/gutter-cleaning" class="lx-nav__hot">Gutter Cleaning</a>
       <a href="/mulch-installation-indianapolis">Mulching</a>
       <a href="/leaf-cleanup">Leaf Cleanup</a>
-      <a href="/lawn-care-indianapolis-in">Services</a>
+      <a href="/#services">Services</a>
       <a href="/#pricing">Pricing</a>
       <a href="/#reviews">Reviews</a>
       <a href="/#areas">Areas</a>
@@ -94,7 +94,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
         <ul>
           <li><a href="/account.html">Client &amp; owner sign in</a></li>
           <li><a href="/spring-cleanup">2027 Spring Cleanup Sign-Up</a></li>
-          <li><a href="/lawn-care-indianapolis-in">All Lawn Care Services</a></li>
+          <li><a href="/lawn-care-prices-indianapolis">Lawn Care Prices</a></li>
           <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
           <li><a href="/best-grass-height-indianapolis-in">Best Grass Height</a></li>
           <li><a href="/weed-control-tips-indianapolis-in">Weed Control Tips</a></li>
