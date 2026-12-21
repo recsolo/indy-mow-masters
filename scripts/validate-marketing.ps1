@@ -186,7 +186,7 @@ $educationPages = @(
   @{
     File = 'lawn-care-tips-indianapolis-in.html'
     Route = '/lawn-care-tips-indianapolis-in'
-    Title = '<title>Lawn Care Tips for Indianapolis, IN | Grass Height, Weeds &amp; Yard Care</title>'
+    Title = '<title>Lawn Care Tips for Indianapolis, IN | Indy Mow Masters</title>'
     H1 = 'Lawn Care Tips for Indianapolis Homeowners'
     Required = @('3 to 4 inches', 'one-third rule', 'crabgrass', 'broadleaf weeds', 'Get a Free Estimate', 'FAQPage')
   },
@@ -231,7 +231,7 @@ $seoPagePath = Join-Path $root 'lawn-care-indianapolis-in.html'
 if (Test-Path -LiteralPath $seoPagePath) {
   $seoPage = Get-Content -Raw -LiteralPath $seoPagePath
   foreach ($required in @(
-    '<title>Residential Lawn Care Services in Indianapolis | Indy Mow Masters</title>',
+    '<title>Residential Lawn Care Indianapolis | Indy Mow Masters</title>',
     '<meta name="description" content="Compare residential lawn care services in Indianapolis. Plan weekly mowing, bed edging, mulch installation and seasonal yard cleanup with one local crew."',
     '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-indianapolis-in" />',
     'Residential lawn care services in Indianapolis',
