@@ -748,6 +748,10 @@ main .hero,.lx-hero,section#main:has(h1),#quote-section.lx-sec {
 .home #services .lx-card{padding-block:18px}
 .home #services .lx-card__meta{margin-top:6px}
 .home #areas .lx-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.home .home-more-services{margin:40px auto 18px}
+.home .home-more-services h3{font-size:clamp(22px,2.2vw,28px)}
+.home #why-local .lx-card{padding:22px}
+.home #why-local .lx-card p{margin-top:8px;font-size:15.5px}
 .home #areas .lx-tile{padding:16px}
 .more-links{padding-bottom:42px}
 .more-care{border-top:1px solid #c6b88d;color:#123c2f}
@@ -805,3 +809,14 @@ html:has(body .lx-header){scroll-behavior:auto}
   .home #reviews .lx-actions{display:grid;grid-template-columns:1fr 1fr}
   .home #reviews .lx-actions a{font-size:13px;padding:12px 6px;white-space:normal;text-align:center}
 }
+/* Lawn care prices page */
+.ip-answer{font-size:19px;max-width:62ch}
+.ip-scroll{overflow-x:auto;margin:18px 0 26px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(212,175,55,.4),0 6px 16px rgba(3,13,8,.06)}
+.ip-table{width:100%;min-width:620px;border-collapse:collapse}
+.ip-table caption{text-align:left;font:700 12.5px/1.4 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a6a12;padding:14px 16px 10px}
+.ip-table th,.ip-table td{padding:13px 16px;text-align:left;border-bottom:1px solid #ece3c8;font-size:15px;color:#13281d}
+.ip-table thead th{background:#0d3a23;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;vertical-align:bottom}
+.ip-table th span{display:block;font-weight:400;font-size:12.5px;letter-spacing:0;text-transform:none;opacity:.8}
+.ip-table tbody tr:last-child th,.ip-table tbody tr:last-child td{border-bottom:0}
+.ip-table td{font-weight:700}
+.pricing a.price{display:block;text-decoration:none;color:inherit}

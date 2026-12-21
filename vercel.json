@@ -54,7 +54,22 @@
       "permanent": true
     },
     {
-      "source": "/:page(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|lawn-care-indianapolis-in|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|snow-removal-indianapolis|spring-cleanup|subcontractors-2027|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "source": "/lawn-care-indianapolis-in",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lawn-care-indianapolis-in.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lawn-care-indianapolis-in/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|lawn-care-prices-indianapolis|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|snow-removal-indianapolis|spring-cleanup|subcontractors-2027|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
       "destination": "/:page",
       "statusCode": 301
     },
@@ -103,8 +118,8 @@
       "destination": "/leaf-cleanup.html"
     },
     {
-      "source": "/lawn-care-indianapolis-in",
-      "destination": "/lawn-care-indianapolis-in.html"
+      "source": "/lawn-care-prices-indianapolis",
+      "destination": "/lawn-care-prices-indianapolis.html"
     },
     {
       "source": "/lawn-care-tips-indianapolis-in",

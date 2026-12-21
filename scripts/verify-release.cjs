@@ -13,7 +13,6 @@ const pages = [
   'gutter-cleaning.html',
   'mulch-installation-indianapolis.html',
   'lawn-mowing-brownsburg.html',
-  'lawn-care-indianapolis-in.html',
   'spring-cleanup.html',
   'lawn-mowing-indianapolis.html',
   'one-time-lawn-mowing-indianapolis.html',
@@ -63,7 +62,7 @@ for (const [, url] of routes) {
 console.log('Checked ' + routes.length + ' sitemap pages.');
 
 const homepage = read('index.html');
-assert.match(homepage, /<section class="estate-hero"[^>]*>[\s\S]*?<\/section>\s*<section class="rook-promo"[^>]*>[\s\S]*?<source src="\/rook-welcome\.mp4/, 'Keep Rook visible directly below the homepage hero');
+assert.match(homepage, /<section id="faq"[^>]*>[\s\S]*?<\/section>\s*<section class="rook-promo"[^>]*>[\s\S]*?<source src="\/rook-welcome\.mp4/, 'Keep Rook on the homepage, at the bottom below the FAQ');
 assert.match(homepage, /href="\/account\.html"/, 'Homepage links to client sign-in');
 assert.match(homepage, /id="mowing-estimate"/, 'Homepage includes the quote estimator');
 assert.match(homepage, /data-service-quote-form/, 'Homepage includes the quote form');
@@ -86,7 +85,20 @@ assert.match(snow, /href="tel:\+13175142861"/, 'Snow removal links to the busine
 const snowCitySlugs = ['indianapolis', 'speedway', 'avon', 'brownsburg', 'plainfield'];
 assert.match(snow, /id="snow-service-areas"/, 'Snow page includes a service-area section');
 assert.ok(homepage.includes('href="' + snowRoute + '#snow-service-areas"'), 'Homepage areas link to snow coverage');
-assert.ok(read('lawn-care-indianapolis-in.html').includes('href="' + snowRoute + '"'), 'Services hub links to snow removal');
+assert.ok(!fs.existsSync(path.join(root, 'lawn-care-indianapolis-in.html')), 'Lawn care services page is merged into the homepage');
+assert.ok(JSON.parse(read('vercel.json')).redirects.some(({source, destination, permanent}) =>
+  source === '/lawn-care-indianapolis-in' && destination === '/' && permanent), 'Old lawn care services URL redirects to the homepage');
+const prices = read('lawn-care-prices-indianapolis.html');
+for (const rate of ['$45', '$50', '$55', '$65', '$70+', '$80+', '$160', '$90', '$200', '$120', '$260+', '$150+', '$59', '$69', '$89', '$119', '$159', '$219', '$189', '$269', '$349', '+$35', '+$10']) {
+  assert.ok(prices.includes(rate), 'Prices page includes ' + rate);
+}
+for (const page of ['index.html', 'lawn-mowing-indianapolis.html', 'leaf-cleanup.html']) {
+  assert.ok(read(page).includes('href="/lawn-care-prices-indianapolis"'), page + ' links to the prices page');
+}
+assert.match(read('leaf-cleanup.html'), /<div class="pc-amt"><sup>\$<\/sup>119<\/div>/, 'Leaf hero card shows the $119 bag and leave price');
+for (const file of fs.readdirSync(root).filter(name => name.endsWith('.html'))) {
+  assert.doesNotMatch(read(file), /Economy Plan|Money Saver/, file + ': Economy Plan is retired');
+}
 for (const city of snowCitySlugs) {
   const route = '/lawn-mowing-' + city;
   const cityPage = read(route.slice(1) + '.html');

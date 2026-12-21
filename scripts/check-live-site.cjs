@@ -58,6 +58,11 @@ async function main() {
   const leaf = await (await check('/leaf-cleanup')).text();
   for (const price of ['$59', '$119', '$189']) assert.ok(leaf.includes(price), `Leaf cleanup shows ${price}`);
 
+  const prices = await (await check('/lawn-care-prices-indianapolis')).text();
+  for (const price of ['$45', '$59', '$119']) assert.ok(prices.includes(price), `Prices page shows ${price}`);
+  const merged = await check('/lawn-care-indianapolis-in', 308);
+  assert.equal(new URL(merged.headers.get('location'), origin).href, origin + '/', 'Old services page redirects home');
+
   const rental = await (await check('/rental-listing-cleanup-indianapolis')).text();
   assert.match(rental, /data-service-quote-form/);
   assert.match(rental, /rel="canonical" href="https:\/\/www\.indymowmasters\.com\/rental-listing-cleanup-indianapolis"/);
