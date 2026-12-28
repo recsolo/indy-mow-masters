@@ -62,7 +62,7 @@ function render() {
   document.getElementById('account-nav').hidden = false;
   document.getElementById('owner-panel').hidden = !state.owner;
   document.getElementById('add-card').hidden = !state.savedCardsEnabled;
-  document.getElementById('payment-note').textContent = state.savedCardsEnabled ? 'Square securely stores your card. Saving a card does not charge it.' : 'Saved cards are not available yet. You can pay using a secure link provided after your price is approved.';
+  document.getElementById('payment-note').textContent = state.preview ? 'Sandbox preview. Only use Square test cards.' : state.savedCardsEnabled ? 'Square securely stores your card. Saving a card does not charge it.' : 'Saved cards are not available yet. You can pay using a secure link provided after your price is approved.';
   const profile = state.profiles.find(profile => profile.id === state.userId) || {};
   const profileForm = document.getElementById('profile-form');
   for (const name of ['name','phone','address','city','zip','notes']) profileForm.elements[name].value = profile[name] || '';
@@ -234,8 +234,8 @@ document.getElementById('add-card').addEventListener('click', async event => {
     if (!window.Square) {
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        if (config.environment !== 'production') return reject(Error('Unexpected payment environment'));
-        script.src = 'https://web.squarecdn.com/v1/square.js';
+        if (config.environment !== (state.preview ? 'sandbox' : 'production')) return reject(Error('Unexpected payment environment'));
+        script.src = state.preview ? 'https://sandbox.web.squarecdn.com/v1/square.js' : 'https://web.squarecdn.com/v1/square.js';
         script.onload = resolve;
         script.onerror = () => reject(Error('Square’s secure card form could not load.'));
         document.head.append(script);
