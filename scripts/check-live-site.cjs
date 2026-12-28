@@ -50,6 +50,8 @@ async function main() {
     assert.equal(asset, '/' + file + '?v=' + hash);
   }
   const portal = await (await check('/account.html')).text();
+  assert.match(portal, /<section id="owner-panel" class="wide-section" hidden>[\s\S]*?href="https:\/\/app\.squareup\.com\/dashboard" target="_blank" rel="noopener noreferrer"/, 'Owner payment links use the official Square Dashboard');
+  assert.doesNotMatch(portal, /href="\/owner-square\.html"/, 'Removed stale owner payment-link route');
   assert.match(portal, /id="auth-form"/);
   const account = await check('/api/account', 401);
   assert.match(account.headers.get('cache-control') || '', /no-store/);

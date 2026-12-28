@@ -111,6 +111,8 @@ for (const city of ['Indianapolis', 'Speedway', 'Avon', 'Brownsburg', 'Plainfiel
   assert.ok(snowCoverage.includes(city), 'Snow coverage names ' + city);
 }
 const accountPage = read('account.html');
+assert.match(accountPage, /<section id="owner-panel" class="wide-section" hidden>[\s\S]*?href="https:\/\/app\.squareup\.com\/dashboard" target="_blank" rel="noopener noreferrer"/, 'Owner payment links use the official Square Dashboard');
+assert.doesNotMatch(accountPage, /href="\/owner-square\.html"/, 'Removed stale owner payment-link route');
 assert.match(accountPage, /<form method="post" id="auth-form"/);
 assert.match(accountPage, /<form method="post" id="verify-form"/);
 assert.match(accountPage, /id="forgot"/);
