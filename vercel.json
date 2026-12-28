@@ -1,5 +1,18 @@
 {
+  "buildCommand": "node scripts/verify-release.cjs --stage-public",
   "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "indymowmasters.com" }],
+      "destination": "https://www.indymowmasters.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "indymowmasters.com" }],
+      "destination": "https://www.indymowmasters.com/:path*",
+      "statusCode": 301
+    },
     {
       "source": "/leaf-cleanup-indianapolis",
       "destination": "/leaf-cleanup",
@@ -39,9 +52,51 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/lawn-care-indianapolis-in",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lawn-care-indianapolis-in.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lawn-care-indianapolis-in/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(best-grass-height-indianapolis-in|drainage-cleanup-indianapolis|goldknock-coming-soon|gutter-cleaning|house-of-the-month|lawn-care-prices-indianapolis|lawn-care-products|lawn-care-tips-indianapolis-in|lawn-mowing-avon|lawn-mowing-brownsburg|lawn-mowing-indianapolis|lawn-mowing-plainfield|lawn-mowing-speedway|leaf-cleanup|mulch-installation-indianapolis|one-time-lawn-mowing-indianapolis|overgrown-lawn-mowing-indianapolis|privacy-policy|rental-listing-cleanup-indianapolis|reviews|snow-removal-indianapolis|spring-cleanup|subcontractors-2027|weed-control-tips-indianapolis-in|weed-pulling-indianapolis|yard-cleanup-indianapolis):suffix(\\.html/?|/)",
+      "destination": "/:page",
+      "statusCode": 301
+    },
+    {
+      "source": "/indianapolis-leaf-pickup-guide",
+      "destination": "/leaf-cleanup",
+      "permanent": true
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/snow-removal-indianapolis",
+      "destination": "/snow-removal-indianapolis.html"
+    },
+    {
+      "source": "/rental-listing-cleanup-indianapolis",
+      "destination": "/rental-listing-cleanup-indianapolis.html"
+    },
+    {
+      "source": "/card",
+      "destination": "/card.html"
+    },
     {
       "source": "/subcontractors-2027",
       "destination": "/subcontractors-2027.html"
@@ -63,8 +118,8 @@
       "destination": "/leaf-cleanup.html"
     },
     {
-      "source": "/lawn-care-indianapolis-in",
-      "destination": "/lawn-care-indianapolis-in.html"
+      "source": "/lawn-care-prices-indianapolis",
+      "destination": "/lawn-care-prices-indianapolis.html"
     },
     {
       "source": "/lawn-care-tips-indianapolis-in",
@@ -173,7 +228,41 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; script-src-attr 'none'; connect-src 'self' https://formspree.io; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://www.rampify.dev; script-src-attr 'none'; connect-src 'self' https://formspree.io https://www.rampify.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/account.html",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://web.squarecdn.com https://sandbox.web.squarecdn.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://web.squarecdn.com https://sandbox.web.squarecdn.com; script-src-attr 'none'; connect-src 'self' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io https://formspree.io; frame-src https://web.squarecdn.com https://sandbox.web.squarecdn.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/indy-mow-masters.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
         }
       ]
     },
@@ -218,7 +307,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -237,31 +326,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/account.html",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sandbox.web.squarecdn.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://sandbox.web.squarecdn.com; script-src-attr 'none'; connect-src 'self' https://sandbox.web.squarecdn.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io https://formspree.io; frame-src https://sandbox.web.squarecdn.com https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; form-action https://formspree.io; base-uri 'self'; frame-ancestors 'none'"
         }
       ]
     }

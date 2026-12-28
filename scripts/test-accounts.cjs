@@ -50,7 +50,15 @@ async function invoke(fn, body, cookie = 'imm_access=valid', origin='https://pre
   const session = await account({headers:{cookie:'imm_refresh=refresh'}},res);
   assert.equal(session.token,'renewed');
   assert.ok(res['Set-Cookie'].every(cookie => cookie.includes('HttpOnly; Secure; SameSite=Strict')));
+  assert.ok(calls.some(call => call.url.startsWith('https://connect.squareupsandbox.com/v2/')));
+  assert.ok(!calls.some(call => call.url.startsWith('https://connect.squareup.com/')));
   process.env.VERCEL_ENV='production';
+  process.env.PORTAL_LIVE_ENABLED='false';
+  assert.equal((await invoke(handler,profile)).code,503);
+  assert.equal((await invoke(cards,{})).code,503);
+  process.env.PORTAL_LIVE_ENABLED='true';
+  process.env.SQUARE_LIVE_ENABLED='true';
+  process.env.SQUARE_SAVED_CARDS_ENABLED='true';
   assert.equal((await invoke(handler,profile)).code,404);
   assert.equal((await invoke(cards,{})).code,404);
   console.log('Account tests passed: origin checks, ownership, owner permissions, card consent, cross-client card removal, session refresh, preview restrictions.');

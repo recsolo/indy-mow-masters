@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"goldknock-coming-soon.html", "thank-you.html"}
 
 HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
-<div class="lx-topbar promo-banner"><strong>Gutter cleaning from $99</strong> &mdash; one-story homes, cleared and flush-tested. Booking now before the freeze. <a href="/gutter-cleaning">See pricing &rarr;</a></div>
+<div class="lx-topbar promo-banner"><a href="/gutter-cleaning">One-story gutter cleaning from $99 &rarr;</a></div>
 <header class="lx-header">
   <div class="lx-wrap lx-header__in">
     <a class="lx-logo" href="/" aria-label="Indy Mow Masters home">
@@ -30,10 +30,14 @@ HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
       <a href="/gutter-cleaning" class="lx-nav__hot">Gutter Cleaning</a>
       <a href="/mulch-installation-indianapolis">Mulching</a>
       <a href="/leaf-cleanup">Leaf Cleanup</a>
-      <a href="/lawn-care-indianapolis-in">Services</a>
+      <a href="/#services">Services</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#areas">Areas</a>
       <a href="/lawn-care-tips-indianapolis-in">Tips</a>
       <a href="/lawn-care-products">Products</a>
       <a href="/spring-cleanup" class="lx-nav__pill">Spring 2027 List</a>
+      <a href="/account.html">Client sign in</a>
     </nav>
     <div class="lx-header__side">
       <a class="lx-phone" href="tel:3175142861" aria-label="Call Indy Mow Masters at 317-514-2861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>(317) 514-2861</a>
@@ -45,6 +49,7 @@ HEADER = """<a class="lx-skip" href="#main">Skip to content</a>
 FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-label="Quick contact options">
   <a href="tel:3175142861"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg>Call</a>
   <a href="sms:3175142861"><svg aria-hidden="true"><use href="/icons.svg#message"/></svg>Text</a>
+  <a href="/account.html">Sign in</a>
   <a href="{QUOTE}">Free Quote</a>
 </div>
 <footer class="lx-footer">
@@ -54,8 +59,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
         <img src="/logo-128.png" alt="Indy Mow Masters" width="128" height="128" loading="lazy" decoding="async" />
         <p>Owner-operated lawn care, gutter cleaning and landscape work for Indianapolis and the west side. Flat rates, no contracts.</p>
         <a class="lx-footer__tel" href="tel:3175142861">(317) 514-2861</a>
-        <p><a href="mailto:indymowmasters@gmail.com">indymowmasters@gmail.com</a><br><a href="/account.html">Client &amp; owner sign in</a></p>
-        <p>Call or text &middot; Mon&ndash;Sat 8am&ndash;6pm<br>Licensed &amp; insured &middot; Locally owned</p>
+        <p>Call or text &middot; Open 24 hours daily<br>Licensed &amp; insured &middot; Locally owned</p>
       </div>
       <div>
         <h2>Services</h2>
@@ -65,6 +69,7 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
           <li><a href="/mulch-installation-indianapolis">Mulch Installation</a></li>
           <li><a href="/leaf-cleanup">Leaf Cleanup</a></li>
           <li><a href="/yard-cleanup-indianapolis">Yard Cleanup</a></li>
+          <li><a href="/rental-listing-cleanup-indianapolis">Rental &amp; Listing Cleanup</a></li>
           <li><a href="/weed-pulling-indianapolis">Weed Pulling</a></li>
           <li><a href="/drainage-cleanup-indianapolis">Drainage Cleanup</a></li>
           <li><a href="/overgrown-lawn-mowing-indianapolis">Overgrown Lawn Mowing</a></li>
@@ -87,8 +92,9 @@ FOOTER = """<div class="lx-sticky mobile-sticky-cta" role="navigation" aria-labe
       <div>
         <h2>Resources</h2>
         <ul>
+          <li><a href="/account.html">Client &amp; owner sign in</a></li>
           <li><a href="/spring-cleanup">2027 Spring Cleanup Sign-Up</a></li>
-          <li><a href="/lawn-care-indianapolis-in">All Lawn Care Services</a></li>
+          <li><a href="/lawn-care-prices-indianapolis">Lawn Care Prices</a></li>
           <li><a href="/lawn-care-tips-indianapolis-in">Lawn Care Tips</a></li>
           <li><a href="/best-grass-height-indianapolis-in">Best Grass Height</a></li>
           <li><a href="/weed-control-tips-indianapolis-in">Weed Control Tips</a></li>
@@ -124,6 +130,8 @@ def main() -> int:
             quote = "#contact"
         elif 'id="quoteForm"' in html:
             quote = "#quoteForm"
+        elif 'id="quote"' in html:
+            quote = "#quote"
         else:
             quote = "/#contact"
         try:

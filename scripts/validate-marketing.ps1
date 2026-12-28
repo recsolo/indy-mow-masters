@@ -9,7 +9,7 @@ $locationPages = @(
 )
 
 $expectedPages = @(
-  'lawn-care-indianapolis-in.html',
+  'lawn-care-prices-indianapolis.html',
   'lawn-care-tips-indianapolis-in.html',
   'best-grass-height-indianapolis-in.html',
   'weed-control-tips-indianapolis-in.html',
@@ -84,7 +84,7 @@ foreach ($page in $expectedPages) {
     $failures.Add("$page missing phone link")
   }
 
-  foreach ($requiredNav in @('/lawn-care-indianapolis-in', '/lawn-care-tips-indianapolis-in', '/lawn-care-products', '/privacy-policy')) {
+  foreach ($requiredNav in @('/#services', '/lawn-care-tips-indianapolis-in', '/lawn-care-products', '/privacy-policy')) {
     Test-Contains -Html $html -Needle $requiredNav -Context $page
   }
 
@@ -186,7 +186,7 @@ $educationPages = @(
   @{
     File = 'lawn-care-tips-indianapolis-in.html'
     Route = '/lawn-care-tips-indianapolis-in'
-    Title = '<title>Lawn Care Tips for Indianapolis, IN | Grass Height, Weeds &amp; Yard Care</title>'
+    Title = '<title>Lawn Care Tips for Indianapolis, IN | Indy Mow Masters</title>'
     H1 = 'Lawn Care Tips for Indianapolis Homeowners'
     Required = @('3 to 4 inches', 'one-third rule', 'crabgrass', 'broadleaf weeds', 'Get a Free Estimate', 'FAQPage')
   },
@@ -227,31 +227,33 @@ foreach ($pageInfo in $educationPages) {
   }
 }
 
-$seoPagePath = Join-Path $root 'lawn-care-indianapolis-in.html'
-if (Test-Path -LiteralPath $seoPagePath) {
-  $seoPage = Get-Content -Raw -LiteralPath $seoPagePath
+$pricesPagePath = Join-Path $root 'lawn-care-prices-indianapolis.html'
+if (Test-Path -LiteralPath $pricesPagePath) {
+  $pricesPage = Get-Content -Raw -LiteralPath $pricesPagePath
   foreach ($required in @(
-    '<title>Professional Lawn Care Services in Indianapolis, IN | Indy Mow Masters</title>',
-    '<meta name="description" content="Indy Mow Masters provides professional lawn care, mowing, trimming, edging, and yard maintenance services in Indianapolis, IN. Schedule reliable lawn service today."',
-    '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-indianapolis-in" />',
-    'Professional Lawn Care Services for a Healthy, Green Yard',
-    'Schedule Lawn Care Service',
-    'Get a Free Estimate',
+    '<title>Indianapolis Lawn Care Prices | Indy Mow Masters</title>',
+    '<link rel="canonical" href="https://www.indymowmasters.com/lawn-care-prices-indianapolis" />',
+    'Lawn mowing and leaf cleanup prices in Indianapolis',
+    'Get a Free Quote',
     'BreadcrumbList',
     'FAQPage'
   )) {
-    Test-Contains -Html $seoPage -Needle $required -Context 'lawn-care-indianapolis-in.html'
+    Test-Contains -Html $pricesPage -Needle $required -Context 'lawn-care-prices-indianapolis.html'
   }
 
-  $h1Count = ([regex]::Matches($seoPage, '<h1[\s>]', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
+  $h1Count = ([regex]::Matches($pricesPage, '<h1[\s>]', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
   if ($h1Count -ne 1) {
-    $failures.Add("lawn-care-indianapolis-in.html should contain exactly one H1, found $h1Count")
+    $failures.Add("lawn-care-prices-indianapolis.html should contain exactly one H1, found $h1Count")
   }
+}
+
+if (Test-Path -LiteralPath (Join-Path $root 'lawn-care-indianapolis-in.html')) {
+  $failures.Add('lawn-care-indianapolis-in.html is merged into the homepage and should not return')
 }
 
 $index = Get-Content -Raw -LiteralPath (Join-Path $root 'index.html')
 foreach ($page in $expectedPages) {
-  if ($page -in @('lawn-care-indianapolis-in.html', 'lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
+  if ($page -in @('lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
     continue
   }
 
@@ -261,7 +263,7 @@ foreach ($page in $expectedPages) {
   }
 }
 
-foreach ($required in @('/lawn-care-indianapolis-in', 'Lawn Care Services in Indianapolis, IN', 'View Lawn Care Services', '>Services<')) {
+foreach ($required in @('/lawn-care-prices-indianapolis', 'Lawn Care Prices in Indianapolis', 'See Lawn Care Prices', '>Services<', 'id="services"')) {
   Test-Contains -Html $index -Needle $required -Context 'index.html'
 }
 
@@ -298,7 +300,7 @@ Test-JsonLd -Html $index -Context 'index.html'
 
 $sitemap = Get-Content -Raw -LiteralPath (Join-Path $root 'sitemap.xml')
 foreach ($page in $expectedPages) {
-  if ($page -in @('lawn-care-indianapolis-in.html', 'lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
+  if ($page -in @('lawn-care-tips-indianapolis-in.html', 'best-grass-height-indianapolis-in.html', 'weed-control-tips-indianapolis-in.html', 'lawn-care-products.html', 'privacy-policy.html')) {
     continue
   }
 
@@ -311,8 +313,8 @@ foreach ($page in $expectedPages) {
   }
 }
 
-if ($sitemap -notlike '*https://www.indymowmasters.com/lawn-care-indianapolis-in*') {
-  $failures.Add('sitemap.xml missing /lawn-care-indianapolis-in')
+if ($sitemap -like '*https://www.indymowmasters.com/lawn-care-indianapolis-in<*') {
+  $failures.Add('sitemap.xml should not list the merged /lawn-care-indianapolis-in page')
 }
 
 foreach ($pageInfo in $educationPages) {
@@ -330,7 +332,7 @@ if ($sitemap -notlike '*https://www.indymowmasters.com/privacy-policy*') {
 }
 
 $vercel = Get-Content -Raw -LiteralPath (Join-Path $root 'vercel.json')
-foreach ($required in @('"source": "/lawn-care-indianapolis-in"', '"destination": "/lawn-care-indianapolis-in.html"')) {
+foreach ($required in @('"source": "/lawn-care-indianapolis-in"', '"source": "/lawn-care-prices-indianapolis"', '"destination": "/lawn-care-prices-indianapolis.html"')) {
   Test-Contains -Html $vercel -Needle $required -Context 'vercel.json'
 }
 
@@ -375,19 +377,28 @@ foreach ($page in $formPages) {
   }
 }
 
-foreach ($rule in ($vercel | ConvertFrom-Json).headers) {
-  foreach ($header in $rule.headers) {
+# /card is printed as a QR code and written to NFC tags on physical business
+# cards, so the address can never go away or lose its contact buttons.
+Test-Contains -Html $vercel -Needle '"source": "/card"' -Context 'vercel.json (printed business card)'
+$cardPage = Get-Content -Raw -LiteralPath (Join-Path $root 'card.html')
+foreach ($required in @('tel:3175142861', 'sms:+13175142861', '/#contact', '/indy-mow-masters.vcf')) {
+  Test-Contains -Html $cardPage -Needle $required -Context 'card.html'
+}
+if (-not (Test-Path -LiteralPath (Join-Path $root 'indy-mow-masters.vcf'))) {
+  $failures.Add('Missing contact file: indy-mow-masters.vcf')
+}
+
+# The client portal's existing Square card form needs inline styles.
+# Keep the exception limited to style directives on that exact route.
+foreach ($route in ($vercel | ConvertFrom-Json).headers) {
+  foreach ($header in $route.headers) {
     if ($header.key -ne 'Content-Security-Policy') { continue }
-    if ($rule.source -eq '/account.html') {
-      # Square's hosted card fields require inline styles on this account document.
-      if ($header.value -notlike "*script-src 'self' https://sandbox.web.squarecdn.com;*") {
-        $failures.Add('Account CSP must restrict scripts to this site and the Square sandbox SDK')
+    foreach ($directive in ($header.value -split ';')) {
+      $directive = $directive.Trim()
+      if ($directive -notlike "*'unsafe-inline'*") { continue }
+      if ($route.source -ne '/account.html' -or $directive -notmatch '^style-src(?:-attr)?\s') {
+        $failures.Add("vercel.json CSP allows unexpected inline content on $($route.source): $directive")
       }
-      if ($header.value -notlike "*script-src-attr 'none'*") {
-        $failures.Add('Account CSP must block inline event handlers')
-      }
-    } elseif ($header.value -like "*'unsafe-inline'*") {
-      $failures.Add("Site CSP should not include 'unsafe-inline'")
     }
   }
 }
@@ -404,7 +415,7 @@ $gutterPath = Join-Path $root 'gutter-cleaning.html'
 if (Test-Path -LiteralPath $gutterPath) {
   $gutter = Get-Content -Raw -LiteralPath $gutterPath
   foreach ($required in @(
-    '<title>Gutter Cleaning Indianapolis IN | From $99 | 1-Story Homes | Indy Mow Masters</title>',
+    '<title>Gutter Cleaning Indianapolis | From $99 | Indy Mow Masters</title>',
     '<link rel="canonical" href="https://www.indymowmasters.com/gutter-cleaning" />',
     '1-Story Homes Only',
     'promo-banner',
@@ -455,7 +466,7 @@ if (Test-Path -LiteralPath $leafPath) {
   }
 
   # Full tier matrix: every published price must be present.
-  foreach ($price in @('>$40<', '>$60<', '>$80<', '>$99<', '>$149<', '>$199<', '>$169<', '>$249<', '>$349<')) {
+  foreach ($price in @('>$59<', '>$69<', '>$89<', '>$119<', '>$159<', '>$219<', '>$189<', '>$269<', '>$349<')) {
     if ($leaf -notlike "*$price*") {
       $failures.Add("leaf-cleanup.html missing tier price $price")
     }
