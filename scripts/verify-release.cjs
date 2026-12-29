@@ -77,9 +77,20 @@ assert.ok(homepage.includes('href="' + snowRoute + '"'), 'Homepage links to snow
 assert.ok(routes.some(([, url]) => new URL(url).pathname === snowRoute), 'Snow removal is in the sitemap');
 assert.ok(JSON.parse(read('vercel.json')).rewrites.some(({source, destination}) =>
   source === snowRoute && destination === snowRoute + '.html'), 'Clean snow URL routes to the page');
-for (const rate of ['$55', '$75', '$110', '+$20', '+$25', '+50%', '$95']) {
+for (const rate of ['$69', '$95', '$135', '+$25', '+$35', '+50%', '$120']) {
   assert.ok(snow.includes(rate), 'Snow removal includes ' + rate);
 }
+assert.match(snow, /Short one-car driveway[\s\S]*?\$69 per visit/);
+assert.match(snow, /Standard two-car driveway[\s\S]*?\$95 per visit/);
+assert.match(snow, /Large or long driveway[\s\S]*?\$135 per visit/);
+assert.match(snow, /Front walk and a few steps: \+\$25/);
+assert.match(snow, /Driveway ice melt: from \+\$35/);
+assert.match(snow, /starts at \$120 for up to 4 inches/);
+assert.doesNotMatch(snow, /\$(?:55|75|110)\b/);
+assert.match(homepage, /Snow removal from \$69/);
+assert.match(homepage, /Standard two-car driveways from \$95 per visit/);
+assert.match(homepage, /Driveways from \$69/);
+assert.match(read('lawn-care-prices-indianapolis.html'), /<span>Snow removal<\/span><strong>\$69<\/strong>/);
 assert.match(snow, /href="sms:\+13175142861\?body=/, 'Snow removal links to the business text number');
 assert.match(snow, /href="tel:\+13175142861"/, 'Snow removal links to the business phone');
 const saltRoute = '/salt-spreading-indianapolis';
