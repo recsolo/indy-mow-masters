@@ -82,6 +82,20 @@ for (const rate of ['$55', '$75', '$110', '+$20', '+$25', '+50%', '$95']) {
 }
 assert.match(snow, /href="sms:\+13175142861\?body=/, 'Snow removal links to the business text number');
 assert.match(snow, /href="tel:\+13175142861"/, 'Snow removal links to the business phone');
+const saltRoute = '/salt-spreading-indianapolis';
+const salt = read('salt-spreading-indianapolis.html');
+for (const page of ['index.html', 'snow-removal-indianapolis.html', 'lawn-care-prices-indianapolis.html']) {
+  assert.ok(read(page).includes('href="' + saltRoute + '"'), page + ' links to standalone salt spreading');
+}
+assert.ok(routes.some(([, url]) => new URL(url).pathname === saltRoute), 'Salt spreading is in sitemap');
+assert.ok(JSON.parse(read('vercel.json')).rewrites.some(({source, destination}) => source === saltRoute && destination === saltRoute + '.html'), 'Salt clean URL route');
+assert.match(salt, /name="requested_bags" required/);
+assert.match(salt, /name="areas_to_treat" required/);
+assert.match(salt, /data-service-quote-form action="https:\/\/formspree\.io\/f\/xpqbpwny"/);
+assert.match(salt, /50% deposit/);
+assert.match(salt, /remaining 50% is due after/);
+assert.match(salt, /No payment is collected here/);
+assert.match(salt, /href="tel:\+13175142861"/);
 const snowCitySlugs = ['indianapolis', 'speedway', 'avon', 'brownsburg', 'plainfield'];
 assert.match(snow, /id="snow-service-areas"/, 'Snow page includes a service-area section');
 assert.ok(homepage.includes('href="' + snowRoute + '#snow-service-areas"'), 'Homepage areas link to snow coverage');
@@ -153,7 +167,7 @@ for (const page of pages) {
   media.forEach(asset => verifyAsset(asset, page));
 }
 
-execFileSync(process.execPath, ['--test', 'scripts/pricing.test.cjs'], {cwd: root, stdio: 'inherit'});
+execFileSync(process.execPath, ['--test', 'scripts/pricing.test.cjs', 'scripts/salt-pricing.test.cjs'], {cwd: root, stdio: 'inherit'});
 console.log('Checked release branch, client sign-in, approved pricing, quote form, and Rook media.');
 
 if (process.argv.includes('--stage-public')) {
