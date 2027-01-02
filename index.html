@@ -260,7 +260,7 @@
 
 <section class="lx-band" aria-labelledby="snow-promo-title">
   <div class="lx-wrap lx-band__in">
-    <div><h2 id="snow-promo-title">Snow removal from $69</h2><p>Indianapolis-area driveways. Standard two-car driveways from $95 per visit for up to 4 inches.</p></div>
+    <div><h2 id="snow-promo-title">Winter outdoor help</h2><p>Still have leaves to clear? <a href="/leaf-cleanup#contact">Leaf cleanup starts at $59</a>; bag &amp; leave from $119 or haul-away from $189. Request a <a href="/gutter-cleaning#contact">one-story gutter quote from $99</a> on safe-weather days.</p><p>Snow removal from $69. Standard two-car driveways from $95 per visit for up to 4 inches. We confirm conditions, route and exact price before work.</p></div>
     <a class="lx-btn lx-btn--dark" href="/snow-removal-indianapolis">See snow removal prices</a>
     <a class="lx-btn lx-btn--dark" href="/salt-spreading-indianapolis">Salt spreading from $59</a>
   </div>
@@ -490,7 +490,7 @@
         </div>
       </div>
 
-      <form id="contact" class="lx-form" data-service-quote-form action="https://formspree.io/f/xpqbpwny" method="POST">
+      <form id="contact" class="lx-form" data-service-quote-form data-winter-choices action="https://formspree.io/f/xpqbpwny" method="POST">
         <input type="hidden" name="_subject" value="New quote request — Indy Mow Masters" />
         <input type="hidden" name="lead_source" value="Homepage Quote Form" />
         <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -507,9 +507,12 @@
               <option value="Yard Cleanup">Yard cleanup</option>
               <option value="Weed Pulling">Hand weeding</option>
               <option value="Driveway Power Washing">Driveway power washing</option>
+              <option value="Snow Removal">Snow removal</option>
+              <option value="Salt delivery and spreading">Salt delivery and spreading (standalone)</option>
               <option value="Several services / other">Several services / something else</option>
             </select>
             <p id="service-help" role="status"></p>
+            <p class="lx-form__foot">For a detailed winter request, use the <a href="/snow-removal-indianapolis#quote">snow removal quote</a> or the <a href="/salt-spreading-indianapolis#quote">standalone salt quote</a>. No account required.</p>
             <div id="job-details" hidden>
               <label for="job-note">Service details (optional)</label>
               <input type="text" id="job-note" name="service_details" maxlength="240" disabled>
@@ -619,6 +622,7 @@
         </div>
 </details>
           <p>Optional photos for tall grass, mulch beds, or cleanup quotes can be <a href="sms:3175142861">sent by text to (317) 514-2861</a>. Include the service address so we can match them to your request.</p>
+        <p class="lx-form__foot" data-quote-status role="status" aria-live="polite"></p>
         <button type="submit" class="lx-btn lx-btn--gold lx-btn--block">Send My Free Quote Request</button>
         <p class="lx-form__foot">No contracts. No commitment. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
       </form>

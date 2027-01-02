@@ -138,6 +138,8 @@
     'Yard Cleanup': ['What needs to be cleared?', 'Branches, debris or overgrown beds'],
     'Weed Pulling': ['Where are weeds growing?', 'Beds, fence lines or walkways'],
     'Driveway Power Washing': ['Tell us about the driveway.', 'Approximate size and surface'],
+    'Snow Removal': ['Driveway clearing from $69. We confirm route, conditions and exact price before booking.', 'Driveway size, snow depth, front walk/steps, ice melt'],
+    'Salt delivery and spreading': ['Standalone standard 50-lb salt from $59 first bag, $30 each additional. We confirm amount, materials and exact price.', 'Bag quantity or not sure, driveway/walkway/steps'],
     'Several services / other': ['What would you like included?', 'List services or describe your project']
   };
   const mowing = document.getElementById('mowing-fields');

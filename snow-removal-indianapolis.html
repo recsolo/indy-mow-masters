@@ -219,15 +219,32 @@
         <div class="lx-actions">
           <a class="lx-btn lx-btn--gold" href="#quote">Get a snow quote</a>
           <a class="lx-btn lx-btn--ghost" href="#snow-pricing">See pricing</a>
+          <a class="lx-btn lx-btn--ghost" href="tel:+13175142861">Call (317) 514-2861</a>
           <a class="lx-btn lx-btn--ghost" href="#snow-service-areas">Check coverage</a>
         </div>
       </div>
-      <section id="quote" class="lx-form" aria-labelledby="quote-title">
-        <h2 id="quote-title" class="lx-form__title">Text for a snow removal quote</h2>
-        <p class="lx-form__sub">Send your address, a driveway photo if you have one, and let us know if you want the front walk, steps, or ice melt. We'll confirm your price and whether you're on our route before you book.</p>
-        <a class="lx-btn lx-btn--gold lx-btn--block" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%2C%20I%27d%20like%20a%20snow%20removal%20quote.%20My%20address%20is%3A%20" data-imm-sms-body="Hi Indy Mow Masters, I&#x27;d like a snow removal quote. My address is: ">Text for a quote</a>
+      <form id="quote" class="lx-form" aria-labelledby="quote-title" data-service-quote-form data-no-auto-retry action="https://formspree.io/f/xpqbpwny" method="POST">
+        <input type="hidden" name="_subject" value="New quote request - Snow Removal - Indy Mow Masters" />
+        <input type="hidden" name="lead_source" value="Snow Removal Page" />
+        <input type="hidden" name="service" value="Snow Removal" />
+        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <h2 id="quote-title" class="lx-form__title">Request a snow removal quote</h2>
+        <p class="lx-form__sub">Tell us about your driveway and what you need. We confirm the price, route and availability before booking. No account required.</p>
+        <div class="lx-field"><label for="snow-name">Your name *</label><input id="snow-name" name="name" autocomplete="name" required maxlength="120" /></div>
+        <div class="lx-field"><label for="snow-phone">Phone number *</label><input id="snow-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" /></div>
+        <div class="lx-field"><label for="snow-address">Service address and ZIP code *</label><input id="snow-address" name="address" autocomplete="street-address" required maxlength="250" /></div>
+        <div class="lx-field"><label for="snow-size">Driveway size *</label><select id="snow-size" name="driveway_size" required><option value="">Choose a size</option><option value="Short one-car driveway">Short one-car driveway</option><option value="Standard two-car driveway">Standard two-car driveway</option><option value="Large or long driveway">Large or long driveway</option><option value="Not sure">Not sure</option></select></div>
+        <div class="lx-field"><label for="snow-depth">Estimated snow depth *</label><select id="snow-depth" name="snow_depth" required><option value="">Choose depth</option><option value="Up to 4 inches">Up to 4 inches</option><option value="Over 4 through 6 inches">Over 4 through 6 inches</option><option value="Over 6 inches">Over 6 inches</option><option value="Not sure">Not sure</option></select></div>
+        <div class="lx-field"><label for="snow-walk">Front walk and steps *</label><select id="snow-walk" name="walk_steps" required><option value="">Choose an option</option><option value="No">Driveway only</option><option value="Yes">Include front walk and a few steps</option><option value="Not sure">Not sure</option></select></div>
+        <div class="lx-field"><label for="snow-ice">Driveway ice melt *</label><select id="snow-ice" name="ice_melt" required><option value="">Choose an option</option><option value="No">No ice melt</option><option value="Yes">Include ice melt</option><option value="Not sure">Not sure</option></select></div>
+        <div class="lx-field"><label for="snow-notes">Other details (optional)</label><textarea id="snow-notes" name="notes" maxlength="1500" placeholder="Packed snow, street-plow pile, turnaround, preferred timing, or arranging for a loved one"></textarea></div>
+        <p class="lx-form__foot">Submitting requests a quote only. No payment is collected here. If you have a driveway photo, <a href="sms:+13175142861">text it to us</a> with your service address.</p>
+        <p class="lx-form__foot" data-quote-status role="status" aria-live="polite"></p>
+        <button type="submit" class="lx-btn lx-btn--gold lx-btn--block">Send my snow quote request</button>
+        <p class="lx-form__foot">Prefer text or call? We also accept your request directly.</p>
+        <a class="lx-btn lx-btn--dark lx-btn--block" href="sms:+13175142861?body=Hi%20Indy%20Mow%20Masters%2C%20I%27d%20like%20a%20snow%20removal%20quote.%20My%20address%20is%3A%20" data-imm-sms-body="Hi Indy Mow Masters, I&#x27;d like a snow removal quote. My address is: ">Text for a quote</a>
         <p class="lx-form__foot">Rather call? <a href="tel:+13175142861">(317) 514-2861</a></p>
-      </section>
+      </form>
     </div>
   </section>
 
@@ -349,5 +366,6 @@
 </footer>
 <!-- /lx:footer -->
 <script src="/luxe.js" defer></script>
+<script src="/service-pages.js" defer></script>
 </body>
 </html>
